@@ -1,0 +1,30 @@
+import {say} from './language.js';
+import {photoPage} from './editorial.js';
+
+const frames=[
+ ['012','ny-march-012','集会上的手写标语','Placards at the gathering','人们在树下聚集，举着标语和旗帜。前排有人低头站立，周围的参与者用手机记录现场。','Participants gather beneath the trees with signs and flags. Some in the front row bow their heads while others record the scene on phones.'],
+ ['024','ny-march','街边的参与者','People along the street','人群沿着金属围栏站在街边。有人举起相机，后方可以看到纪念标牌和一面美国国旗。','People line the street beside metal barriers. Cameras, memorial placards and a US flag are visible in the crowd.'],
+ ['035','ny-march-035','手持照片的队伍','Carrying photographs','几名参与者并肩前行，手里拿着印有照片的纸幅。街区的建筑映在他们身后。','Several participants walk side by side carrying printed photographs, with city buildings behind them.']
+];
+export function gallery(box){
+ let index=0,playing=!matchMedia('(prefers-reduced-motion: reduce)').matches,timer;
+ box.innerHTML=`<small>IN PHOTOGRAPHS</small><h2>${say('新闻影像','News photographs')}</h2><figure><img width="1200" height="800"><figcaption><small>2026.12.05 · ${say('纽约纪念游行','New York memorial march')}</small><h3></h3><p data-caption></p><p>© Yang Li · <a data-source target="_blank" rel="noopener">Wikimedia Commons ↗</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a><br>${say('缩小并转为 WebP','Resized and converted to WebP')}</p><div class="gallery-controls"><button data-prev aria-label="${say('上一张','Previous photo')}">←</button><span data-index></span><button data-next aria-label="${say('下一张','Next photo')}">→</button><button data-play></button></div></figcaption></figure>`;
+ const find=selector=>box.querySelector(selector);
+ function show(step){
+   index=(index+step+frames.length)%frames.length;
+   const [id,file,zh,en,desc,description]=frames[index];
+   const img=find('img');img.src='assets/'+file+'.webp';img.alt=say(desc,description);
+   find('h3').textContent=say(zh,en);find('[data-caption]').textContent=img.alt;
+   find('[data-source]').href=photoPage.replace('024.jpg',id+'.jpg');
+   find('[data-index]').textContent=(index+1)+' / '+frames.length;
+ }
+ function playback(){
+   clearInterval(timer);find('[data-play]').textContent=playing?say('暂停','Pause'):say('播放','Play');
+   if(playing)timer=setInterval(()=>{if(!box.isConnected){clearInterval(timer);return;}if(!document.hidden&&!box.matches(':hover'))show(1);},7000);
+ }
+ function manual(step){playing=false;playback();show(step);}
+ find('[data-prev]').onclick=()=>manual(-1);find('[data-next]').onclick=()=>manual(1);
+ find('[data-play]').onclick=()=>{playing=!playing;playback();};
+ box.onfocusin=e=>{if(playing&&e.target!==find('[data-play]')){playing=false;playback();}};
+ show(0);playback();
+}

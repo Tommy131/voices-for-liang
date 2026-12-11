@@ -1,3 +1,4 @@
+import {gallery} from './gallery.js';
 import {say} from './language.js';
 import {translated} from './localize.js';
 import {mountMemorial} from './memorial.js';
@@ -18,7 +19,7 @@ const source=(url,title)=>`<a class="source" href="${url}" target="_blank" rel="
 function records(list,tag="h3"){return list.map(([date,type,title,body,publisher,url])=>`<article class="record"><div class="date">${date}</div><div class="entry"><small>${type}</small><${tag}>${title}</${tag}><p>${body}</p>${source(url,publisher)}</div></article>`).join('');}
 function heading(en,title,body){return `<div class="heading"><small>${en}</small><h1>${title}</h1><p>${body}</p></div>`;}
 function home(){return `<section class="hero"><div class="hero-photo"></div><div class="hero-copy"><small><i></i> IN MEMORY OF JACKY LIANG</small><h1>为梁杰财发声</h1><p>铭记一个生命，记录案件的每一步。<br>在这里了解事件、分享线下行动，留下你的声援。</p><div class="actions"><a class="gold" href="#timeline">了解案件时间线　→</a><a class="outline" href="#events">查看各地行动</a></div></div></section>
-<div class="homegrid"><section><div class="section-title"><div><small>CASE TIMELINE</small><h2>案件时间线</h2></div><a href="#timeline">查看全部 →</a></div>${records(timeline.slice(-2).reverse())}</section><aside><small>TAKE PART</small><h2>参与声援</h2>${[['events','⌖','线下行动','查找活动，分享现场记录'],['petitions','✎','公众请愿','了解诉求，阅读请愿原文'],['wall','♡','纪念留言','留下你想对他说的话']].map(([id,icon,name,desc])=>`<a class="shortcut" href="#${id}"><b aria-hidden="true">${icon}</b><span><strong>${name}</strong><em>${desc}</em></span><i>↗</i></a>`).join('')}</aside></div>`;}
+<section class="news-gallery" aria-label="${say('新闻影像轮播','News photo carousel')}"></section><div class="homegrid"><section><div class="section-title"><div><small>CASE TIMELINE</small><h2>案件时间线</h2></div><a href="#timeline">查看全部 →</a></div>${records(timeline.slice(-2).reverse())}</section><aside><small>TAKE PART</small><h2>参与声援</h2>${[['events','⌖','线下行动','查找活动，分享现场记录'],['petitions','✎','公众请愿','了解诉求，阅读请愿原文'],['wall','♡','纪念留言','留下你想对他说的话']].map(([id,icon,name,desc])=>`<a class="shortcut" href="#${id}"><b aria-hidden="true">${icon}</b><span><strong>${name}</strong><em>${desc}</em></span><i>↗</i></a>`).join('')}</aside></div>`;}
 const filters=(options)=>`<div class="filters" aria-label="筛选">${options.map((v,i)=>`<button data-filter="${v}" aria-pressed="${!i}">${v}</button>`).join('')}</div>`;
 const views={
  home,
@@ -51,6 +52,7 @@ async function render(){const requested=location.hash.slice(1);
    const back=document.createElement('a');back.href='#'+({message:'wall',event:'events',petition:'petitions'})[item.type];back.textContent='← 返回栏目';main.append(back);return;
  }
  route=Object.hasOwn(views,requested)?requested:'home';main.innerHTML=views[route]();nav.querySelectorAll('a').forEach(a=>a.toggleAttribute('data-active',a.hash==='#'+route));nav.querySelectorAll('a').forEach(a=>a.hash==='#'+route?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));document.title=routes[route]+' · 为梁杰财发声';filter('全部');
+ if(route==='home')gallery(document.querySelector('.news-gallery'));
  if(route==='wall')mountMemorial(document.querySelector('#candles'),'candle');
  if(route==='globe')mountMemorial(document.querySelector('#atlas'),'petition');
  const search=document.querySelector('#city-search');

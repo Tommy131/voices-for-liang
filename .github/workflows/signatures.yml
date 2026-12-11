@@ -1,0 +1,28 @@
+name: Refresh public petition count
+on:
+  schedule:
+    - cron: '17 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: refresh-petition-count
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: petition-data
+          path: snapshot
+      - run: python3 scripts/refresh_petition.py snapshot/signatures.json
+      - working-directory: snapshot
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add signatures.json
+          git commit -m "data: refresh verified signature count"
+          git push origin HEAD:petition-data

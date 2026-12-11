@@ -18,9 +18,30 @@ const nav=document.querySelector('nav');
 nav.innerHTML=Object.entries(routes).map(([id,title])=>`<a href="#${id}">${title}</a>`).join('');
 const action=(kind)=>!apiOrigin?'':`<button class="gold" data-form="${kind}">＋ ${labels[kind]}</button>`;
 const source=(url,title)=>`<a class="source" href="${url}" target="_blank" rel="noopener noreferrer">${title} ↗</a>`;
-function records(list,tag="h3"){return list.map(record=>{const [date,type,title,body,publisher,url]=record;return `<article class="record"><div class="date">${date}</div><div class="entry"><small>${type}</small>${record===timeline.at(-1)?` <span class="latest-pill">${say('最新','Latest')}</span>`:''}<${tag}>${title}</${tag}><p>${body}</p>${source(url,publisher)}</div></article>`;}).join('');}
+const updateDetails=new Map();
+const escapeText=value=>String(value).replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
+function updateMeta(item){
+ const updated=escapeText(item.updatedAt.replace('T',' ').replace('Z',' UTC'));
+ return `<small>${say('本站更新','Site updated')} · ${updated}</small><div class="case-sources">${item.sources.map(s=>source(escapeText(s.url),escapeText(s.name))).join('')}</div>`;
+}
+async function loadCaseUpdates(){
+ const response=await fetch('assets/case-updates.json',{cache:'no-cache',signal:AbortSignal.timeout(6000)});
+ if(!response.ok)throw new Error('Unable to load court updates');
+ const updates=await response.json();
+ for(const item of updates){
+   const record=[item.date.replaceAll('-','.'),'案件记录',escapeText(say(item.zh.title,item.en.title)),escapeText(say(item.zh.body,item.en.body))];
+   updateDetails.set(record,item);
+   timeline.push(record);
+ }
+ timeline.sort((a,b)=>a[0].localeCompare(b[0]));
+}
+function records(list,tag="h3"){return list.map(record=>{const [date,type,title,body,publisher,url]=record;return `<article class="record"><div class="date">${date}</div><div class="entry"><small>${type}</small>${record===timeline.at(-1)?` <span class="latest-pill">${say('最新','Latest')}</span>`:''}<${tag}>${title}</${tag}><p>${body}</p>${updateDetails.has(record)?updateMeta(updateDetails.get(record)):source(url,publisher)}</div></article>`;}).join('');}
 function heading(en,title,body){return `<div class="heading"><small>${en}</small><h1>${title}</h1><p>${body}</p></div>`;}
 function caseStatus(){
+ const current=[...timeline].reverse().find(record=>updateDetails.has(record));
+ if(current){
+   return `<section class="case-status"><h2>${say('案件审理到哪一步了？','Where does the case stand?')}</h2><h3>${current[0]} · ${current[2]}</h3><p>${current[3]}</p>${updateMeta(updateDetails.get(current))}</section>`;
+ }
  const court='https://apnews.com/article/0957818169cbb579ef4f7de23dc515ed';
  const da='https://www.brooklynda.org/2026/12/04/statement-by-brooklyn-da-eric-gonzalez-following-todays-death-of-jacky-jie-cai-liang/';
  return `<section class="case-status"><small>${say('核对至 2026.12.11 纽约时间 11:00','CHECKED DEC 11, 2026 · 11:00 A.M. NEW YORK')}</small><h2>${say('案件审理到哪一步了？','Where does the case stand?')}</h2><p>${say('17岁被告已被控二级谋杀，检方列出的下次出庭日期为12月14日。案发时12岁的少年在家庭法院面对谋杀指控。另一名15岁少女涉及的是此前冲突；市方已申请推迟她的事实审理。法官表示将在12月11日作决定，截至核对时尚未查到该项裁定。','A 17-year-old has been indicted on a second-degree murder charge; the DA lists December 14 as the next court date. A boy aged 12 at the time faces a murder allegation in Family Court. A separate case concerns a 15-year-old girl and the earlier confrontation. The judge said she would decide on December 11 whether to delay fact-finding in her case. A ruling had yet to be verified at the time above.')}</p><div class="case-sources">${source('https://apnews.com/article/938481103c649846969bd1b281ade301',say('12月7日起诉报道','Dec 7 indictment report'))}${source(court,say('家庭法院庭审报道','Family Court report'))}${source(da,say('检方庭期说明','DA’s court date notice'))}${source('https://www.gofundme.com/f/help-liang-jiecais-family-after-the-brutal-brooklyn-subway',say('家属的讲述与筹款','Family account and fundraiser'))}</div></section>`;
@@ -32,7 +53,7 @@ const views={
  supporters:()=>heading('PUBLIC SUPPORT',say('公开声援名单','Public supporters'),say('记录可查证的企业、商家和公众人物的行动。名单随公开资料补充。','Documented acts of support by businesses and public figures. Coverage grows as new sources become available.'))+'<div id="supporters"></div>',
  home,
  globe:()=>heading('WORLDWIDE',say('声援地球','Participation globe'),say('查看来自不同大洲的请愿登记。','Explore petition reports by continent.'))+'<section id="atlas"></section>',
- timeline:()=>heading('CASE TIMELINE','案件时间线','按当地日期排列，附报道与公告原文。资料核对至 2026 年 12 月 11 日。')+caseStatus()+filters(['全部','案件记录','家属消息','社区行动','公共回应'])+'<div id="results"></div>',
+ timeline:()=>heading('CASE TIMELINE','案件时间线',say('按纽约当地日期排列，附报道与公告原文。','Events are listed by New York date, with links to the original sources.'))+caseStatus()+filters(['全部','案件记录','家属消息','社区行动','公共回应'])+'<div id="results"></div>',
  events:()=>heading('COMMUNITY ACTION','线下行动','查看各地公开活动，也可以分享你亲历的现场。')+action('event')+'<form id="city-search"><label>按城市查找<input type="search" name="city" maxlength="100" placeholder="输入城市名称"></label><button>查找活动</button></form>'+filters(['全部','活动预告','行动记录'])+'<div id="results"></div><section id="mine"></section>',
  petitions:()=>heading('PUBLIC PETITIONS','公众请愿','阅读发起人的诉求，前往原平台了解详情或签署。')+`<article class="panel"><small>CHANGE.ORG · 2026.12.07</small><h2>为梁杰财寻求公正</h2><p>发起人 Erin Christine 向布鲁克林地区检察官提出请愿，要求依法追责，并调查袭击是否涉及族裔动机。</p>${source(petition,'阅读并签署原请愿')}</article>`+action('petition')+` <a class="source" href="#globe">${say('查看全球请愿足迹','Explore the petition globe')} →</a>`+'<section id="mine"></section>',
  wall:()=>heading('IN REMEMBRANCE','纪念留言墙','给梁杰财及其家人留下一段话。你可以署名，也可以匿名。')+'<section id="candles"></section>'+action('message')+'<section id="mine"></section>'
@@ -83,4 +104,4 @@ function openForm(type){
 }
 document.addEventListener('click',e=>{const f=e.target.closest('[data-form]'),b=e.target.closest('[data-filter]');if(f)openForm(f.dataset.form);if(b)filter(b.dataset.filter);});
 document.querySelector('#close').onclick=()=>dialog.close();
-window.addEventListener('hashchange',()=>{render();window.scrollTo(0,0);main.focus({preventScroll:true});});render();
+window.addEventListener('hashchange',()=>{render();window.scrollTo(0,0);main.focus({preventScroll:true});});loadCaseUpdates().catch(console.warn).finally(render);

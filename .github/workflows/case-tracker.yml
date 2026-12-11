@@ -1,0 +1,76 @@
+name: Track court developments
+on:
+  schedule:
+    - cron: '23 * * * *'
+  workflow_dispatch:
+permissions: {}
+concurrency: case-tracker
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    permissions:
+      contents: read
+    outputs:
+      changed: ${{ steps.diff.outputs.changed }}
+      base: ${{ steps.diff.outputs.base }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+      - run: pip install requests==2.32.5 beautifulsoup4==4.14.3
+      - run: python scripts/track_case.py discover
+      - id: candidates
+        run: echo "count=$(jq length candidates.json)" >> "$GITHUB_OUTPUT"
+      - uses: actions/cache@v4
+        if: steps.candidates.outputs.count != '0' || github.event_name == 'workflow_dispatch'
+        with:
+          path: ~/.cache/voices-case
+          key: case-qwen-626b4a66
+      - if: steps.candidates.outputs.count != '0' || github.event_name == 'workflow_dispatch'
+        run: bash scripts/start-case-model.sh
+      - if: github.event_name == 'workflow_dispatch'
+        run: python tests/case_tracker_check.py
+      - run: python scripts/track_case.py refresh
+      - id: diff
+        run: |
+          echo "base=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+          if ! git diff --quiet -- assets/case-updates.json; then echo 'changed=true' >> "$GITHUB_OUTPUT"; fi
+      - if: steps.diff.outputs.changed == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: court-updates
+          path: assets/case-updates.json
+  publish:
+    needs: verify
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+      actions: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - if: needs.verify.outputs.changed == 'true'
+        uses: actions/download-artifact@v4
+        with:
+          name: court-updates
+          path: assets
+      - if: needs.verify.outputs.changed == 'true'
+        env:
+          BASE: ${{ needs.verify.outputs.base }}
+        run: |
+          test "$(git rev-parse HEAD)" = "$BASE"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add assets/case-updates.json
+          git commit -m 'data: publish verified court developments'
+          git push origin HEAD:main
+      - name: Deploy new data or retry a missed deployment
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [[ "$(git log -1 --format=%s)" != 'data: publish verified court developments' ]]; then exit 0; fi
+          state=$(gh run list --workflow pages.yml --commit "$(git rev-parse HEAD)" --limit 1 --json status,conclusion --jq '.[0] | .conclusion // .status // ""')
+          case "$state" in success|in_progress|queued) ;; *) gh workflow run pages.yml --ref main ;; esac

@@ -8,10 +8,11 @@ import {apiOrigin} from './config.js';
 import {routes,timeline,events,petition} from './content.js';
 import {api,post,feed,article} from './service.js';
 const main=document.querySelector('main'), dialog=document.querySelector('dialog'), modal=document.querySelector('#modal');
+const repository='https://github.com/Tommy131/voices-for-liang';
 const labels={event:'提交线下活动',petition:'推荐请愿书',message:'写下留言'};
 if(!apiOrigin){
   document.querySelector('header [data-form]').hidden=true;
-  document.querySelector('footer a').hidden=true;
+  document.querySelector('[data-review]').hidden=true;
 }
 const nav=document.querySelector('nav');
 nav.innerHTML=Object.entries(routes).map(([id,title])=>`<a href="#${id}">${title}</a>`).join('');
@@ -20,7 +21,7 @@ const source=(url,title)=>`<a class="source" href="${url}" target="_blank" rel="
 function records(list,tag="h3"){return list.map(([date,type,title,body,publisher,url])=>`<article class="record"><div class="date">${date}</div><div class="entry"><small>${type}</small><${tag}>${title}</${tag}><p>${body}</p>${source(url,publisher)}</div></article>`).join('');}
 function heading(en,title,body){return `<div class="heading"><small>${en}</small><h1>${title}</h1><p>${body}</p></div>`;}
 function home(){return `<section class="hero"><div class="hero-photo"></div><div class="hero-copy"><small><i></i> IN MEMORY OF JACKY LIANG</small><h1>为梁杰财发声</h1><p>铭记一个生命，记录案件的每一步。<br>在这里了解事件、分享线下行动，留下你的声援。</p><div class="actions"><a class="gold" href="#timeline">了解案件时间线　→</a><a class="outline" href="#events">查看各地行动</a></div></div></section>
-<section class="news-gallery" aria-label="${say('新闻影像轮播','News photo carousel')}"></section><div class="homegrid"><section><div class="section-title"><div><small>CASE TIMELINE</small><h2>案件时间线</h2></div><a href="#timeline">查看全部 →</a></div>${records(timeline.slice(-2).reverse())}</section><aside><small>TAKE PART</small><h2>参与声援</h2>${[['events','⌖','线下行动','查找活动，分享现场记录'],['petitions','✎','公众请愿','了解诉求，阅读请愿原文'],['wall','♡','纪念留言','留下你想对他说的话']].map(([id,icon,name,desc])=>`<a class="shortcut" href="#${id}"><b aria-hidden="true">${icon}</b><span><strong>${name}</strong><em>${desc}</em></span><i>↗</i></a>`).join('')}</aside></div>`;}
+<section class="news-gallery" aria-label="${say('新闻影像轮播','News photo carousel')}"></section><div class="homegrid"><section><div class="section-title"><div><small>CASE TIMELINE</small><h2>案件时间线</h2></div><a href="#timeline">查看全部 →</a></div>${records(timeline.slice(-2).reverse())}</section><aside><small>TAKE PART</small><h2>参与声援</h2>${[['events','⌖','线下行动','查找活动，分享现场记录'],['petitions','✎','公众请愿','了解诉求，阅读请愿原文'],['wall','♡','纪念留言','留下你想对他说的话']].map(([id,icon,name,desc])=>`<a class="shortcut" href="#${id}"><b aria-hidden="true">${icon}</b><span><strong>${name}</strong><em>${desc}</em></span><i>↗</i></a>`).join('')}</aside></div><section class="contribute"><div><h2>${say('参与内容共建','Contribute to the site')}</h2><p>${say('在 GitHub 提交新闻线索、活动、图片或更正，供志愿者核实。GitHub 投稿将公开显示。','Share a news source, event, photo or correction for volunteers to review. GitHub submissions are public.')}</p><a class="source" href="${repository}" target="_blank" rel="noopener">GitHub · Tommy131/voices-for-liang ↗</a></div><a class="gold" href="${repository}/issues/new?template=content.yml" target="_blank" rel="noopener">${say('在 GitHub 投稿','Submit via GitHub')} ↗</a></section>`;}
 const filters=(options)=>`<div class="filters" aria-label="筛选">${options.map((v,i)=>`<button data-filter="${v}" aria-pressed="${!i}">${v}</button>`).join('')}</div>`;
 const views={
  supporters:()=>heading('PUBLIC SUPPORT',say('公开声援名单','Public supporters'),say('记录可查证的企业、商家和公众人物的行动。名单随公开资料补充。','Documented acts of support by businesses and public figures. Coverage grows as new sources become available.'))+'<div id="supporters"></div>',

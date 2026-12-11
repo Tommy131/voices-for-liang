@@ -1,0 +1,36 @@
+name: 内容投稿 / Content submission
+description: 提供资料、活动或更正 / Share material, an event or a correction.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        可以用中文或英文填写。提交后内容会公开，志愿者将核对来源并决定如何收录。
+
+        Write in Chinese or English. This issue is public. Volunteers will review the sources before publishing on the website.
+  - type: dropdown
+    id: category
+    attributes:
+      label: 类别 / Category
+      options:
+        - 新闻或时间线 / News or timeline
+        - 线下活动或记录 / Event or firsthand account
+        - 新闻图片 / News photograph
+        - 请愿 / Petition
+        - 企业或公众人物声援 / Public supporter
+        - 翻译或纠错 / Translation or correction
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: 投稿内容 / Contribution
+      description: 请概述内容及相关日期和地点。更正请附上原网页。 / Describe the contribution, date and place. For a correction, link to the page.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: 来源或亲历说明 / Source or firsthand account
+      description: 提供原始链接或说明你亲历了什么。图片请注明摄影者和使用许可。 / Link to a source or describe what you witnessed. For photos, include the photographer and reuse permission.
+    validations:
+      required: true

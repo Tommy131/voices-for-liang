@@ -1,3 +1,4 @@
+import './localize.js';
 import {api,post,article} from './service.js';
 const $=s=>document.querySelector(s),queue=$('#queue'),login=$('#login'),rows=$('#rows'),status=$('#status'),more=$('#more'),select=$('select');
 let token='',before=null,epoch=0;

@@ -1,3 +1,4 @@
+import {translated} from './localize.js';
 import {apiOrigin} from './config.js';
 export async function api(path,options={}){
   if(!apiOrigin)return {error:"社区投稿尚未开放。"};
@@ -13,10 +14,10 @@ export function post(data,headers={}){
 export function article(item){
   const row=document.createElement('article');
   row.className='panel';
-  const values=[['small',[item.kind,item.city,item.date,item.place].filter(Boolean).join(' · ')],['h2',item.title||item.name||'匿名留言'],['p',item.body]];
+  const values=[['small',[translated(item.kind||''),item.city,item.date,item.place].filter(Boolean).join(' · ')],['h2',item.title||item.name||'匿名留言'],['p',item.body]];
   for(const [tag,text] of values){
     if(!text)continue;
-    const el=document.createElement(tag);el.textContent=text;row.append(el);
+    const el=document.createElement(tag);if(text!== '匿名留言')el.setAttribute('translate','no');el.textContent=text;row.append(el);
   }
   if(item.url?.startsWith('https://')){
     const link=document.createElement('a');

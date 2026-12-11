@@ -10,7 +10,7 @@ test('FR1–4 投稿、重试、审核竞争、公开与撤下',async()=>{
   const db=new DatabaseSync(':memory:');
   db.exec(readFileSync(new URL('../migrations/0001_submissions.sql',import.meta.url),'utf8'));
   const env={SITE_ORIGIN:origin,ADMIN_TOKEN:'test-only',POST_LIMIT:{limit:()=>({success:true})},
-    DB:{prepare(sql){const stmt=db.prepare(sql);return {bind(...args){return {all:()=>({results:stmt.all(...args)}),first:()=>stmt.get(...args),run:()=>({meta:stmt.run(...args)})};}};}}};
+    DB:{prepare(sql){const stmt=db.prepare(sql);return {all:()=>({results:stmt.all()}),bind(...args){return {all:()=>({results:stmt.all(...args)}),first:()=>stmt.get(...args),run:()=>({meta:stmt.run(...args)})};}};}}};
   const request=(path,data,admin=false)=>worker.fetch(new Request(origin+'/api/'+path,{method:data?'POST':'GET',headers:{Origin:origin,'Content-Type':'application/json',Authorization:admin?'Bearer test-only':''},body:data?JSON.stringify(data):undefined}),env);
   assert.equal((await request('submissions',entry)).status,202);
   assert.equal((await request('submissions',entry)).status,202);
@@ -28,6 +28,17 @@ test('FR1–4 投稿、重试、审核竞争、公开与撤下',async()=>{
   assert.equal((await list()).length,0);
   env.POST_LIMIT.limit=()=>({success:false});
   assert.equal((await request('submissions',entry)).status,429);
+  env.POST_LIMIT.limit=()=>({success:true});
+  db.exec(readFileSync(new URL('../migrations/0002_memorial.sql',import.meta.url),'utf8'));
+  const id=crypto.randomUUID();
+  await request('memorial',{kind:'candle',id});
+  await request('memorial',{kind:'candle',id});
+  await request('memorial',{kind:'petition',id,region:'EU'});
+  await request('memorial',{kind:'petition',id,region:'AS'});
+  const stats=await (await request('memorial')).json();
+  assert.equal(stats.candles,1);assert.equal(stats.total,1);
+  assert.equal(stats.regions.EU,1);assert.equal(stats.regions.AS,0);
+  assert.equal((await request('memorial',{kind:'petition',id,region:'invalid'})).status,400);
   db.close();
 });
 test('字段边界与活动日期',()=>{

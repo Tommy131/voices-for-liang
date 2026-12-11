@@ -1,3 +1,4 @@
+import {memorial} from './memorial.js';
 import {types,states,validate} from './validation.js';
 const json=(data,status=200)=>Response.json(data,{status});
 const fail=(error,status)=>json({error},status);
@@ -18,6 +19,7 @@ async function body(request){
 }
 async function handle(request,env){
   const url=new URL(request.url);
+  if(url.pathname==='/api/memorial')return memorial(request,env,body);
   const detail=url.pathname.match(/^\/api\/submissions\/(\d+)$/);
   if(detail && request.method==='GET'){
     const row=await env.DB.prepare("SELECT seq,type,data FROM submissions WHERE seq=? AND status='published'").bind(Number(detail[1])).first();

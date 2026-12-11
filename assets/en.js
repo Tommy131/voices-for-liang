@@ -1,5 +1,7 @@
 // Authored interface and editorial copy only. Community submissions keep their original language.
 export const copy={
+"相关案例":"Related cases",
+"了解其他家庭经历的事":"Read about other families’ experiences",
 "家属公布葬礼日期":"Family announces funeral date",
 "据美国广播公司报道，家属当天宣布，梁杰财的葬礼定于12月18日在布鲁克林举行。":"The family announced that Liang’s funeral was scheduled for December 18 in Brooklyn, according to ABC News.",
 "公共回应":"Public responses",

@@ -35,3 +35,14 @@
   .memorial-portrait,.memorial-hero .hero-copy{grid-column:1;grid-row:auto}
   .memorial-portrait{width:min(60%,200px)}
 }
+
+.memorial-hero{
+  background-color:var(--night);
+  background-image:linear-gradient(100deg,rgba(17,18,17,.92) 5%,rgba(17,18,17,.76) 47%,rgba(17,18,17,.24) 72%,rgba(17,18,17,.7)),url('candle.jpg');
+  background-size:cover;
+  background-position:center,center 78%;
+}
+.memorial-portrait figcaption{background:rgba(17,18,17,.87);margin:0;padding:9px 12px;border-radius:0 0 4px 4px}
+@media(max-width:680px){
+  .memorial-hero{background-image:linear-gradient(0deg,rgba(17,18,17,.98) 0%,rgba(17,18,17,.87) 46%,rgba(17,18,17,.34) 82%),url('candle.jpg')}
+}

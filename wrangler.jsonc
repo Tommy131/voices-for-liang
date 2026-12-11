@@ -1,0 +1,8 @@
+{
+  "name": "voices-for-liang",
+  "main": "worker/index.js",
+  "compatibility_date": "2025-11-01",
+  "vars": {"SITE_ORIGIN": "http://127.0.0.1:4173"},
+  "d1_databases": [{"binding":"DB","database_name":"voices-for-liang","database_id":"00000000-0000-4000-8000-000000000001","migrations_dir":"migrations"}],
+  "ratelimits": [{"name":"POST_LIMIT","namespace_id":"1001","simple":{"limit":8,"period":60}}]
+}

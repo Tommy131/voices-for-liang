@@ -1,0 +1,20 @@
+{
+  "name": "voices-for-liang",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "directories": {
+    "doc": "docs",
+    "test": "tests"
+  },
+  "scripts": {
+    "test": "node --test",
+    "dev": "wrangler dev --local --port 8787",
+    "build": "node scripts/build.mjs"
+  },
+  "keywords": [],
+  "type": "module",
+  "devDependencies": {
+    "wrangler": "4.173.1"
+  }
+}

@@ -1,5 +1,5 @@
 import {routes,timeline,events,petition} from './content.js';
-import {saveEntry,readEntries} from './store.js';
+import {api,post,feed,article} from './service.js';
 const main=document.querySelector('main'), dialog=document.querySelector('dialog'), modal=document.querySelector('#modal');
 const labels={event:'提交线下活动',petition:'推荐请愿书',message:'写下留言'};
 const nav=document.querySelector('nav');
@@ -14,40 +14,49 @@ const filters=(options)=>`<div class="filters" aria-label="筛选">${options.map
 const views={
  home,
  timeline:()=>heading('CASE TIMELINE','案件时间线','以纽约当地日期排列。以下节选涵盖 11 月 25 日至 12 月 5 日，每个节点均可查阅报道原文。')+filters(['全部','案件记录','社区行动'])+'<div id="results"></div>',
- events:()=>heading('COMMUNITY ACTION','线下行动','查看各地公开活动，也可以分享你亲历的现场。')+action('event')+filters(['全部','活动预告','行动记录'])+'<div id="results"></div><section id="mine"></section>',
+ events:()=>heading('COMMUNITY ACTION','线下行动','查看各地公开活动，也可以分享你亲历的现场。')+action('event')+'<form id="city-search"><label>按城市查找<input type="search" name="city" maxlength="100" placeholder="输入城市名称"></label><button>查找活动</button></form>'+filters(['全部','活动预告','行动记录'])+'<div id="results"></div><section id="mine"></section>',
  petitions:()=>heading('PUBLIC PETITIONS','公众请愿','阅读发起人的诉求，前往原平台了解详情或签署。')+`<article class="panel"><small>CHANGE.ORG · 2026.12.07</small><h2>为梁杰财寻求公正</h2><p>发起人 Erin Christine 向布鲁克林地区检察官提出请愿，要求依法追责，并调查袭击是否涉及族裔动机。</p>${source(petition,'阅读并签署原请愿')}</article>`+action('petition')+'<section id="mine"></section>',
  wall:()=>heading('IN REMEMBRANCE','纪念留言墙','给梁杰财及其家人留下一段话。你可以署名，也可以匿名。')+action('message')+'<section id="mine"></section>'
 };
 let route='home';
 function filter(value){
  const target=document.querySelector('#results');
+ const city=document.querySelector('#city-search input')?.value.trim()||'';
+ const box=document.querySelector('#mine');
+ if(box)feed(box,({events:'event',petitions:'petition',wall:'message'})[route],route==='events'?value:null,city);
  if(!target) return;
  document.querySelectorAll('[data-filter]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.filter===value)));
  if(route==='timeline') target.innerHTML=records(timeline.filter(r=>value==='全部'||value===r[1]),'h2');
- else target.innerHTML=events.filter(r=>value==='全部'||r.kind===value).map(r=>`<article class="panel"><small>${r.date}　/　${r.kind}　/　${r.city}</small><h2>${r.title}</h2><p>${r.body}</p>${source(r.url,r.source)}</article>`).join('');
+ else target.innerHTML=events.filter(r=>(value==='全部'||r.kind===value)&&r.city.toLowerCase().includes(city.toLowerCase())).map(r=>`<article class="panel"><small>${r.date}　/　${r.kind}　/　${r.city}</small><h2>${r.title}</h2><p>${r.body}</p>${source(r.url,r.source)}</article>`).join('');
 }
-function storage(){try{return window.localStorage;}catch{return null;}}
-function submissions(){
- const box=document.querySelector('#mine');if(!box)return;
- box.innerHTML='<h2>我的本地投稿</h2>';
- const result=readEntries(storage());
- const entries=result.entries.filter(x=>x.type===({events:'event',petitions:'petition',wall:'message'})[route]);
- if(!entries.length){const p=document.createElement('p');p.textContent=result.ok?'这台设备还没有此类投稿。':'暂时无法读取本地投稿，请检查浏览器存储设置。';box.append(p);}
- for(const entry of entries){
- const article=document.createElement('article');article.className='panel';
- for(const [tag,value] of [['small','本地预览 · 待审核'],['h3',entry.title||entry.name||'匿名留言'],['small',[entry.kind,entry.city,entry.date,entry.place,entry.url].filter(Boolean).join(' · ')],['p',entry.body]]){
- if(!value)continue;const el=document.createElement(tag);el.textContent=value;article.append(el);}
- box.append(article);}
+async function render(){const requested=location.hash.slice(1);
+ if(/^post\/\d+$/.test(requested)){
+   nav.querySelectorAll('a').forEach(a=>{a.removeAttribute('aria-current');a.removeAttribute('data-active');});
+   document.title='投稿详情 · 为梁杰财发声';
+   main.innerHTML='<h1>投稿详情</h1><p role="status">正在读取…</p>';
+   const result=await api('submissions/'+requested.split('/')[1]);
+   if(location.hash!=='#'+requested)return;
+   if(result.error){main.querySelector('p').textContent=result.error;return;}
+   const item=result.item;main.querySelector('p').remove();main.append(article(item));
+   const back=document.createElement('a');back.href='#'+({message:'wall',event:'events',petition:'petitions'})[item.type];back.textContent='← 返回栏目';main.append(back);return;
+ }
+ route=Object.hasOwn(views,requested)?requested:'home';main.innerHTML=views[route]();nav.querySelectorAll('a').forEach(a=>a.toggleAttribute('data-active',a.hash==='#'+route));nav.querySelectorAll('a').forEach(a=>a.hash==='#'+route?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));document.title=routes[route]+' · 为梁杰财发声';filter('全部');
+ const search=document.querySelector('#city-search');
+ if(search)search.onsubmit=e=>{e.preventDefault();filter(document.querySelector('[data-filter][aria-pressed=true]').dataset.filter);};
 }
-function render(){const requested=location.hash.slice(1);route=Object.hasOwn(views,requested)?requested:'home';main.innerHTML=views[route]();nav.querySelectorAll('a').forEach(a=>a.toggleAttribute('data-active',a.hash==='#'+route));nav.querySelectorAll('a').forEach(a=>a.hash==='#'+route?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));document.title=routes[route]+' · 为梁杰财发声';filter('全部');submissions();}
 const field=(name,label,type='text',required=true)=>`<label>${label}<input name="${name}" type="${type}" maxlength="300" ${required?'required':''}></label>`;
 function openForm(type){
  const details=type==='event'?`<label>投稿类型<select name="kind"><option>行动记录</option><option>活动预告</option></select></label>${field('title','活动名称')}${field('city','城市')}${field('date','当地活动日期','date')}${field('place','公开地点与当地时间（选填）','text',false)}${field('url','公告或报道链接（选填）','url',false)}`:type==='petition'?field('title','请愿标题')+field('url','原请愿链接','url'):field('name','署名（选填）','text',false);
- modal.innerHTML=`<h2 id="modal-title">${labels[type]}</h2><p>演示投稿仅保存在当前浏览器。请勿填写私人联系方式。</p><form>${details}<label>${type==='message'?'留言内容':'内容说明'}<textarea name="body" required maxlength="2000" rows="4"></textarea></label><p role="alert"></p><button class="gold">保存演示投稿</button></form>`;
+ modal.innerHTML=`<h2 id="modal-title">${labels[type]}</h2><p>投稿经志愿者审核后公开。请只提交愿意公开的内容，并确认有权分享。</p><form>${details}<label>${type==='message'?'留言内容':'内容说明'}<textarea name="body" required maxlength="2000" rows="4"></textarea></label><p role="alert"></p><button class="gold">提交审核</button></form>`;
  dialog.showModal();const form=modal.querySelector('form'),id=crypto.randomUUID();
- form.onsubmit=e=>{e.preventDefault();const fields=Object.fromEntries(new FormData(form));for(const el of form.querySelectorAll('[required]')){if(!el.value.trim()){el.focus();form.querySelector('[role=alert]').textContent='请填写有效内容。';return;}}
- if(!saveEntry(storage(),id,{...fields,type}).ok){form.querySelector('[role=alert]').textContent='保存失败。请检查浏览器存储后重试。';return;}
- modal.innerHTML='<h2 id="modal-title">投稿已保存在本机</h2><p role="status">可在对应栏目查看待审核预览。</p><button class="gold" id="done">查看我的投稿 →</button>';modal.querySelector('#done').focus();modal.querySelector('#done').onclick=()=>{dialog.close();location.hash=({event:'events',message:'wall',petition:'petitions'})[type];render();document.querySelector('#mine')?.scrollIntoView();};};
+ form.onsubmit=async e=>{e.preventDefault();const fields=Object.fromEntries(new FormData(form));for(const el of form.querySelectorAll('[required]')){if(!el.value.trim()){el.focus();form.querySelector('[role=alert]').textContent='请填写有效内容。';return;}}
+ const submit=form.querySelector('button');submit.disabled=true;
+ const result=await api('submissions',post({...fields,type,id}));
+ if(!form.isConnected||!dialog.open)return;
+ submit.disabled=false;
+ if(result.error){form.querySelector('[role=alert]').textContent=result.error;return;}
+ modal.innerHTML='<h2 id="modal-title">投稿已收到</h2><p role="status">志愿者审核后，内容会出现在对应栏目。</p><button class="gold" id="done">完成</button>';
+ modal.querySelector('#done').focus();modal.querySelector('#done').onclick=()=>dialog.close();};
 }
 document.addEventListener('click',e=>{const f=e.target.closest('[data-form]'),b=e.target.closest('[data-filter]');if(f)openForm(f.dataset.form);if(b)filter(b.dataset.filter);});
 document.querySelector('#close').onclick=()=>dialog.close();

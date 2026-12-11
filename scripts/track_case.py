@@ -129,6 +129,35 @@ def supported(event, article, now):
         return False
 
 
+def explicit_delay(article):
+    """Recognize the specific December request only when date, actor and ruling are explicit."""
+    for sentence in re.split(r"(?<=[.!?])\s+", article["body"]):
+        if not re.search(r"15.year.old girl", sentence, re.I):
+            continue
+        if not re.search(r"fact.finding|trial|hearing", sentence, re.I):
+            continue
+        if re.search(r"whether|if |expect|likely|could|might|would|not |dispute|claim|reportedly", sentence, re.I):
+            continue
+        decision = re.search(
+            r"(?:judge|court)(?:\s+[A-Z][\w-]*){0,3}\s+(?:on Friday\s+)?"
+            r"(?P<verb>granted|denied|rejected|approved) (?:the )?"
+            r"(?:city|prosecution|prosecutors?)['’]s? (?:motion|request) to (?:delay|postpone|adjourn)",
+            sentence, re.I)
+        if not decision:
+            continue
+        dated = re.search(r"\bDec(?:ember|\.)? 11(?:th)?(?:,? 2026)?\b", sentence, re.I)
+        friday = re.search(r"\bFriday\b", sentence, re.I)
+        if not dated and not (friday and stamp(article["modified"]).astimezone(NY).date() == BASELINE.date()):
+            continue
+        approved = decision["verb"].lower() in {"granted","approved"}
+        return dict(date="2026-12-11", quote=sentence,
+                    zh=dict(title="家庭法院" + ("批准" if approved else "驳回") + "延期申请",
+                            body="在涉及15岁少女的程序中，法官" + ("批准" if approved else "驳回") + "了市方推迟事实审理的申请。"),
+                    en=dict(title="Family Court " + ("grants" if approved else "denies") + " request for a delay",
+                            body="The judge " + ("granted" if approved else "denied") + " the city’s request to delay fact-finding in the 15-year-old girl’s case."))
+    return None
+
+
 def evidence_hash(url, quote):
     return hashlib.sha256((url + "\n" + quote).encode()).hexdigest()
 
@@ -139,15 +168,18 @@ def refresh():
     for article in json.loads(WATCH.read_text()):
         known = [(row["date"],row["en"]["body"]) for row in ledger]
         context = dict(report=article, known_events=known)
-        event = ask(EXTRACT, context)
+        ruling = explicit_delay(article)
+        if ruling and any(row.get("issue") == "dec11-girl-delay" for row in ledger):
+            continue
+        event = ruling or ask(EXTRACT, context)
         if not supported(event, article, now):
             continue
         if any(row.get("evidenceHash") == evidence_hash(article["url"], event["quote"]) for row in ledger):
             continue
-        if ask(VERIFY, dict(**context, proposed=event)).get("verified") is not True:
+        if not ruling and ask(VERIFY, dict(**context, proposed=event)).get("verified") is not True:
             continue
         source = {k:article[k] for k in ("name","url","published")}
-        ledger.append(dict(evidenceHash=evidence_hash(article["url"], event["quote"]), date=event["date"], en=event["en"], zh=event["zh"], sources=[source],
+        ledger.append(dict(issue="dec11-girl-delay" if ruling else None, evidenceHash=evidence_hash(article["url"], event["quote"]), date=event["date"], en=event["en"], zh=event["zh"], sources=[source],
                            updatedAt=dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds").replace("+00:00","Z")))
         print(f"Verified court update from {article['url']}")
     ledger.sort(key=lambda row:(row["date"],row["updatedAt"]))

@@ -18,6 +18,6 @@ with tempfile.TemporaryDirectory() as directory:
     ]:
         tracker.WATCH.write_text(json.dumps([dict(base, body=body)]))
         tracker.refresh()
-        assert len(json.loads(tracker.DATA.read_text())) == expected, "Court reporting fixture failed"
+        assert len(json.loads(tracker.DATA.read_text())) == expected, f"Expected {expected} fixture events, got {tracker.DATA.read_text()}"
     tracker.refresh()
     assert len(json.loads(tracker.DATA.read_text())) == 1, "Duplicate judicial event"

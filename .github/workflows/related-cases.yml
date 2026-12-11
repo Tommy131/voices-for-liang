@@ -1,0 +1,71 @@
+name: Track related cases
+on:
+  schedule:
+    - cron: '41 * * * *'
+  workflow_dispatch:
+permissions: {}
+concurrency: related-case-tracker
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    permissions:
+      contents: read
+    outputs:
+      changed: ${{ steps.diff.outputs.changed }}
+      blob: ${{ steps.diff.outputs.blob }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+      - run: pip install requests==2.32.5 beautifulsoup4==4.14.3
+      - run: python tests/related_tracker_check.py
+      - run: python scripts/track_related.py discover
+      - id: candidates
+        run: echo "count=$(jq length related-candidates.json)" >> "$GITHUB_OUTPUT"
+      - uses: actions/cache@v4
+        if: steps.candidates.outputs.count != '0'
+        with:
+          path: ~/.cache/voices-case
+          key: case-qwen-626b4a66
+      - if: steps.candidates.outputs.count != '0'
+        run: bash scripts/start-case-model.sh
+      - run: python scripts/track_related.py refresh
+      - id: diff
+        run: |
+          echo "blob=$(git rev-parse HEAD:assets/related-cases.json)" >> "$GITHUB_OUTPUT"
+          if ! git diff --quiet -- assets/related-cases.json; then echo 'changed=true' >> "$GITHUB_OUTPUT"; fi
+      - if: steps.diff.outputs.changed == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: related-cases
+          path: assets/related-cases.json
+  publish:
+    needs: verify
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+      actions: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - if: needs.verify.outputs.changed == 'true'
+        uses: actions/download-artifact@v4
+        with:
+          name: related-cases
+      - if: needs.verify.outputs.changed == 'true'
+        env:
+          BLOB: ${{ needs.verify.outputs.blob }}
+        run: |
+          jq -n --arg blob "$BLOB" --rawfile data related-cases.json '{branch:"main",message:"data: update documented related cases",sha:$blob,content:($data|@base64)}' |
+            gh api --method PUT "repos/$GH_REPO/contents/assets/related-cases.json" --input - --silent
+      - name: Deploy changes or retry missed publication
+        run: |
+          head=$(gh api "repos/$GH_REPO/commits/main" --jq .sha)
+          subject=$(gh api "repos/$GH_REPO/commits/$head" --jq .commit.message)
+          if [[ "$subject" == 'data: update documented related cases' ]]; then
+            state=$(gh run list --workflow pages.yml --commit "$head" --limit 1 --json status,conclusion --jq '.[0] | .conclusion // .status // ""')
+            case "$state" in success|in_progress|queued) ;; *) gh workflow run pages.yml --ref main ;; esac
+          fi

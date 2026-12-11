@@ -50,23 +50,21 @@ function home(){return `<section class="hero memorial-hero"><figure class="memor
 ${caseStatus()}<section class="news-gallery" aria-label="${say('新闻影像轮播','News photo carousel')}"></section><div class="homegrid"><section><div class="section-title"><div><small>CASE TIMELINE</small><h2>案件时间线</h2></div><a href="#timeline">查看全部 →</a></div>${records(timeline.slice(-2).reverse())}</section><aside><small>TAKE PART</small><h2>参与声援</h2>${[['events','⌖','线下行动','查找活动，分享现场记录'],['petitions','✎','公众请愿','了解诉求，阅读请愿原文'],['wall','♡','纪念留言','留下你想对他说的话'],['related','↗','相关案例','了解其他家庭经历的事']].map(([id,icon,name,desc])=>`<a class="shortcut" href="#${id}"><b aria-hidden="true">${icon}</b><span><strong>${name}</strong><em>${desc}</em></span><i>↗</i></a>`).join('')}</aside></div><section class="contribute"><div><h2>${say('参与内容共建','Contribute to the site')}</h2><p>${say('在 GitHub 提交新闻线索、活动、图片或更正，供志愿者核实。GitHub 投稿将公开显示。','Share a news source, event, photo or correction for volunteers to review. GitHub submissions are public.')}</p><a class="source" href="${repository}" target="_blank" rel="noopener">GitHub · Tommy131/voices-for-liang ↗</a></div><a class="gold" href="${repository}/issues/new?template=content.yml" target="_blank" rel="noopener">${say('在 GitHub 投稿','Submit via GitHub')} ↗</a></section>`;}
 const filters=(options)=>`<div class="filters" aria-label="筛选">${options.map((v,i)=>`<button data-filter="${v}" aria-pressed="${!i}">${v}</button>`).join('')}</div>`;
 function relatedCases(){
- const cases=[
-   {
-     date:'2022.01.15', place:say('纽约 · 时报广场地铁站','New York · Times Square subway station'),
-     name:say('高慧民 · Michelle Go','Michelle Go'),
-     body:say('40岁的高慧民在站台候车时被推下站台，遭列车撞击身亡。纽约市议会在讨论地铁工作人员如何应对乘客危机时，引用了她的遭遇。','Michelle Go was 40 when she was pushed from a Times Square platform while waiting for a train and killed. The City Council later cited her death in a proposal about how transit staff respond to passengers in crisis.'),
-     refs:[['https://home4.nyc.gov/assets/dcas/downloads/pdf/cityrecord/stated-meetings/2022/stated_meeting_2022_01_20.pdf#page=4',say('市议会悼念记录（PDF）','City Council remembrance (PDF)')],['https://legistar.council.nyc.gov/LegislationDetail.aspx?GUID=EC612040-8A22-4D5D-8B13-434E96C905EF&ID=6584167',say('市议会交通安全提案','Council transit safety proposal')]]
-   },
-   {
-     date:'2021.04.23', place:say('纽约 · 东哈林','New York · East Harlem'),
-     name:say('马耀泮 · Yao Pan Ma','Yao Pan Ma'),
-     body:say('马耀泮是两个孩子的父亲，遇袭时61岁。他在东哈林街头受伤，约八个月后离世。2023年，袭击者承认因马耀泮的族裔而选择他为目标，就构成仇恨犯罪的一级过失杀人罪认罪，获刑22年。','Yao Pan Ma, a 61-year-old father of two, was attacked on an East Harlem street. He died about eight months later. In 2023, his attacker admitted targeting Ma because he was Asian, pleaded guilty to first-degree manslaughter as a hate crime and received a 22-year prison sentence.'),
-     refs:[['https://manhattanda.org/d-a-bragg-announces-sentencing-of-jarrod-powell-for-hate-crime-killing-of-yao-pan-ma/',say('曼哈顿地区检察官量刑公告','Manhattan DA sentencing announcement')]]
-   }
- ];
  return heading('RELATED CASES',say('相关案例','Related cases'),say('从地铁站台到街区，这些家庭的经历也让纽约人关注出行安全和亚裔居民的处境。每起案件的经过与司法认定，请见各自的来源。','These families’ experiences have shaped conversations about transit safety and the safety of Asian New Yorkers. Each entry links to the public record for that case.'))
-   +cases.map(c=>`<article class="panel"><small>${c.date} · ${c.place}</small><h2>${c.name}</h2><p>${c.body}</p><div class="case-sources">${c.refs.map(([url,label])=>source(url,label)).join('')}</div></article>`).join('')
+   +'<div id="related-list" aria-live="polite"></div>'
    +source(repository+'/issues/new?template=content.yml',say('推荐有公开来源的案例','Suggest a documented case'));
+}
+async function mountRelated(box){
+ try{
+   const response=await fetch('assets/related-cases.json',{cache:'no-cache'});
+   if(!response.ok)throw new Error('Related cases unavailable');
+   const cases=await response.json();
+   const local=item=>escapeText(say(item.zh,item.en));
+   box.innerHTML=cases.sort((a,b)=>b.updates.at(-1).updatedAt.localeCompare(a.updates.at(-1).updatedAt)||b.date.localeCompare(a.date)).map(c=>
+     `<article class="panel"><small>${say('案发日期','Incident date')} · ${escapeText(c.date)}</small><h2>${local(c)}</h2>${c.updates.slice().reverse().map(u=>
+       `<p>${local(u)}</p><small>${say('本站更新','Site updated')} · ${escapeText(u.updatedAt.replace('T',' ').replace('Z',' UTC'))}</small><div class="case-sources">${u.sources.filter(ref=>ref.url.startsWith('https://')).map(ref=>source(escapeText(ref.url),local(ref))).join('')}</div>`
+     ).join('')}</article>`).join('');
+ }catch{box.textContent=say('案例暂时无法加载，请刷新重试。','Cases could not be loaded. Please refresh to try again.');}
 }
 const views={
  related:relatedCases,
@@ -101,6 +99,7 @@ async function render(){const requested=location.hash.slice(1);
    const back=document.createElement('a');back.href='#'+({message:'wall',event:'events',petition:'petitions'})[item.type];back.textContent='← 返回栏目';main.append(back);return;
  }
  route=Object.hasOwn(views,requested)?requested:'home';main.innerHTML=views[route]();nav.querySelectorAll('a').forEach(a=>a.toggleAttribute('data-active',a.hash==='#'+route));nav.querySelectorAll('a').forEach(a=>a.hash==='#'+route?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));document.title=routes[route]+' · 为梁杰财发声';filter('全部');
+ if(route==='related')mountRelated(document.querySelector('#related-list'));
  if(route==='supporters')mountSupporters(document.querySelector('#supporters'));
  if(route==='home')gallery(document.querySelector('.news-gallery'));
  if(route==='wall')mountMemorial(document.querySelector('#candles'),'candle');

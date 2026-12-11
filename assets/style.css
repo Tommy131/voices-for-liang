@@ -23,3 +23,15 @@
 @media(min-width:851px) and (max-width:1260px){header nav{order:3;flex-basis:100%;justify-content:space-between}.bar{padding:10px 0}.brand{margin-right:auto}}
 @media(max-width:680px){header .bar{gap:8px}header .gold{font-size:13px;padding:6px 10px}.contribute{align-items:flex-start}}
 .case-status{margin:24px 0;padding:var(--g);background:var(--card);border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:var(--r)}.case-status h2{margin:6px 0}.case-status p{max-width:85ch}.case-sources{display:flex;flex-wrap:wrap;gap:8px 20px}.latest-pill{display:inline-block;padding:1px 9px;border-radius:999px;background:var(--gold);color:var(--night);font:650 12px/1.6 var(--sans);vertical-align:middle}.news-gallery img{aspect-ratio:3/2;object-fit:contain;background:var(--night)}
+
+.memorial-hero{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(210px,1fr);align-items:center;gap:clamp(20px,4vw,64px);padding:clamp(24px,4vw,60px)}
+.memorial-hero .hero-copy{grid-column:1;grid-row:1;width:auto;padding:0;background:none}
+.memorial-portrait{grid-column:2;grid-row:1;margin:0 auto;width:min(100%,260px)}
+.memorial-portrait img{display:block;width:100%;height:auto;border-radius:4px}
+.memorial-portrait figcaption{padding:10px 0 0;color:var(--cream);font:500 14px/1.5 var(--sans)}
+.memorial-portrait figcaption a{display:block;width:fit-content;margin-top:3px;color:var(--gold);font-size:12px;text-underline-offset:3px}
+@media(max-width:680px){
+  .memorial-hero{grid-template-columns:1fr;gap:22px}
+  .memorial-portrait,.memorial-hero .hero-copy{grid-column:1;grid-row:auto}
+  .memorial-portrait{width:min(60%,200px)}
+}

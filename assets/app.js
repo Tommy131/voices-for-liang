@@ -1,10 +1,15 @@
+import {apiOrigin} from './config.js';
 import {routes,timeline,events,petition} from './content.js';
 import {api,post,feed,article} from './service.js';
 const main=document.querySelector('main'), dialog=document.querySelector('dialog'), modal=document.querySelector('#modal');
 const labels={event:'提交线下活动',petition:'推荐请愿书',message:'写下留言'};
+if(!apiOrigin){
+  document.querySelector('header [data-form]').hidden=true;
+  document.querySelector('footer a').hidden=true;
+}
 const nav=document.querySelector('nav');
 nav.innerHTML=Object.entries(routes).map(([id,title])=>`<a href="#${id}">${title}</a>`).join('');
-const action=(kind)=>`<button class="gold" data-form="${kind}">＋ ${labels[kind]}</button>`;
+const action=(kind)=>!apiOrigin?'':`<button class="gold" data-form="${kind}">＋ ${labels[kind]}</button>`;
 const source=(url,title)=>`<a class="source" href="${url}" target="_blank" rel="noopener noreferrer">${title} ↗</a>`;
 function records(list,tag="h3"){return list.map(([date,type,title,body,publisher,url])=>`<article class="record"><div class="date">${date}</div><div class="entry"><small>${type}</small><${tag}>${title}</${tag}><p>${body}</p>${source(url,publisher)}</div></article>`).join('');}
 function heading(en,title,body){return `<div class="heading"><small>${en}</small><h1>${title}</h1><p>${body}</p></div>`;}

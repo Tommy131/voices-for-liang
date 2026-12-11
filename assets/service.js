@@ -1,5 +1,6 @@
 import {apiOrigin} from './config.js';
 export async function api(path,options={}){
+  if(!apiOrigin)return {error:"社区投稿尚未开放。"};
   try{
     const response=await fetch(apiOrigin+'/api/'+path,{...options,signal:AbortSignal.timeout(15000)});
     const result=await response.json();
@@ -29,6 +30,7 @@ export async function feed(box,type,kind,city){
   const list=document.createElement('div'),status=document.createElement('p'),more=document.createElement('button');
   status.setAttribute('role','status');more.className='outline feed-button';
   box.replaceChildren(heading,list,status,more);
+  if(!apiOrigin){more.hidden=true;status.textContent='社区投稿尚未开放。';return;}
   let before=null;
   async function load(){
     more.hidden=true;more.disabled=true;status.textContent='正在读取…';

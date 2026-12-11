@@ -23,7 +23,7 @@ jobs:
       - run: python -m playwright install --with-deps chromium
       - name: Browser smoke tests with local D1
         env:
-          TEST_BROWSER: chromium
+          TEST_BROWSER: chrome
         run: |
           node scripts/prepare-preview.mjs
           npx wrangler d1 migrations apply voices-for-liang --local

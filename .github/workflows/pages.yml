@@ -20,7 +20,6 @@ jobs:
         with:
           python-version: '3.12'
       - run: pip install playwright==1.56.0
-      - run: python -m playwright install --with-deps chromium
       - name: Browser smoke tests with local D1
         env:
           TEST_BROWSER: chrome

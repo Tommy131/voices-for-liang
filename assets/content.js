@@ -1,6 +1,6 @@
 import {moreEvents,sf,fortLee} from './editorial.js';
 export const locale = 'zh-CN';
-export const routes = {home:'首页',timeline:'案件时间线',events:'线下行动',petitions:'请愿书',wall:'留言墙',globe:'声援地球'};
+export const routes = {home:'首页',timeline:'案件时间线',events:'线下行动',petitions:'请愿书',wall:'留言墙',globe:'声援地球',supporters:'声援名单'};
 export const ap='https://apnews.com/article/16a45ae71f458404233451efbe35f29b';
 export const march='https://documentedny.com/2026/12/07/jacky-jie-cai-liang-protest-chinese-language/';
 export const petition='https://www.change.org/p/justice-for-jacky-liang-demand-adult-prosecution-for-all-three-suspects-and-a-hate-crime';

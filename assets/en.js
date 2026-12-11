@@ -1,5 +1,6 @@
 // Authored interface and editorial copy only. Community submissions keep their original language.
 export const copy={
+'声援名单':'Supporters',
 '李堡':'Fort Lee','李堡社区烛光默哀':'A candlelight vigil in Fort Lee','在新泽西州李堡，人们在烛光守夜中为梁杰财默哀。路透社的现场照片记录了这一刻。':'People observed a moment of silence for Liang at a vigil in Fort Lee, New Jersey. A Reuters photograph documents the gathering.','路透社 · 查看现场照片':'Reuters · View the photograph',
 '首页':'Home','案件时间线':'Timeline','线下行动':'Local action','请愿书':'Petitions','留言墙':'Messages','声援地球':'Globe',
 '为梁杰财发声':'Voices for Liang','跳到正文':'Skip to content','主导航':'Main navigation','＋ 活动投稿':'＋ Submit an event','关闭':'Close',

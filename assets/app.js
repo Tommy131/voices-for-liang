@@ -1,3 +1,4 @@
+import {mountSupporters} from './supporters.js';
 import {gallery} from './gallery.js';
 import {say} from './language.js';
 import {translated} from './localize.js';
@@ -22,6 +23,7 @@ function home(){return `<section class="hero"><div class="hero-photo"></div><div
 <section class="news-gallery" aria-label="${say('新闻影像轮播','News photo carousel')}"></section><div class="homegrid"><section><div class="section-title"><div><small>CASE TIMELINE</small><h2>案件时间线</h2></div><a href="#timeline">查看全部 →</a></div>${records(timeline.slice(-2).reverse())}</section><aside><small>TAKE PART</small><h2>参与声援</h2>${[['events','⌖','线下行动','查找活动，分享现场记录'],['petitions','✎','公众请愿','了解诉求，阅读请愿原文'],['wall','♡','纪念留言','留下你想对他说的话']].map(([id,icon,name,desc])=>`<a class="shortcut" href="#${id}"><b aria-hidden="true">${icon}</b><span><strong>${name}</strong><em>${desc}</em></span><i>↗</i></a>`).join('')}</aside></div>`;}
 const filters=(options)=>`<div class="filters" aria-label="筛选">${options.map((v,i)=>`<button data-filter="${v}" aria-pressed="${!i}">${v}</button>`).join('')}</div>`;
 const views={
+ supporters:()=>heading('PUBLIC SUPPORT',say('公开声援名单','Public supporters'),say('记录可查证的企业、商家和公众人物的行动。名单随公开资料补充。','Documented acts of support by businesses and public figures. Coverage grows as new sources become available.'))+'<div id="supporters"></div>',
  home,
  globe:()=>heading('WORLDWIDE',say('声援地球','Participation globe'),say('查看来自不同大洲的请愿登记。','Explore petition reports by continent.'))+'<section id="atlas"></section>',
  timeline:()=>heading('CASE TIMELINE','案件时间线','按当地日期排列，附报道与公告原文。资料核对至 2026 年 12 月 11 日。')+filters(['全部','案件记录','社区行动'])+'<div id="results"></div>',
@@ -52,6 +54,7 @@ async function render(){const requested=location.hash.slice(1);
    const back=document.createElement('a');back.href='#'+({message:'wall',event:'events',petition:'petitions'})[item.type];back.textContent='← 返回栏目';main.append(back);return;
  }
  route=Object.hasOwn(views,requested)?requested:'home';main.innerHTML=views[route]();nav.querySelectorAll('a').forEach(a=>a.toggleAttribute('data-active',a.hash==='#'+route));nav.querySelectorAll('a').forEach(a=>a.hash==='#'+route?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));document.title=routes[route]+' · 为梁杰财发声';filter('全部');
+ if(route==='supporters')mountSupporters(document.querySelector('#supporters'));
  if(route==='home')gallery(document.querySelector('.news-gallery'));
  if(route==='wall')mountMemorial(document.querySelector('#candles'),'candle');
  if(route==='globe')mountMemorial(document.querySelector('#atlas'),'petition');

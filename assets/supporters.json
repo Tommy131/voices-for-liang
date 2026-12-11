@@ -60,6 +60,11 @@
       "publisher": "Arizona Chinese News",
       "date": "2026-12-08",
       "url": "https://www.azchinesenews1.com/static/content/XW/2026-12-08/1580028778650050560.html"
+    },
+    "mayor": {
+      "publisher": "NYC Mayor’s Office",
+      "date": "2026-12-06",
+      "url": "https://www.nyc.gov/mayors-office/news/2026/12/statement-from-mayor-mamdani"
     }
   },
   "entries": [
@@ -554,6 +559,30 @@
         "据当地媒体报道，公开声援家属。",
         "Named in local coverage of artists supporting the family."
       ]
+    },
+    {
+      "group": "person",
+      "name": [
+        "唐纳德·特朗普",
+        "Donald Trump"
+      ],
+      "action": [
+        "据纽约市长声明，同意了向梁杰财家属发放赴美签证的请求。",
+        "Agreed to the request for visas for Liang’s family, according to the mayor’s statement."
+      ],
+      "source": "mayor"
+    },
+    {
+      "group": "person",
+      "name": [
+        "佐赫兰·马姆达尼",
+        "Zohran Mamdani"
+      ],
+      "action": [
+        "向美国总统提出家属签证请求，并公布通话结果。",
+        "Requested visas for the family and publicly reported the outcome of the call."
+      ],
+      "source": "mayor"
     }
   ]
 }

@@ -1,5 +1,5 @@
 {
-  "checkedOn": "2026-12-11",
+  "checkedOn": "2026-12-12",
   "sources": {
     "forbes": {
       "publisher": "Forbes",
@@ -65,6 +65,21 @@
       "publisher": "NYC Mayor’s Office",
       "date": "2026-12-06",
       "url": "https://www.nyc.gov/mayors-office/news/2026/12/statement-from-mayor-mamdani"
+    },
+    "nbd-yin": {
+      "publisher": "每日经济新闻 / National Business Daily",
+      "date": "2026-12-08",
+      "url": "https://news.ifeng.com/c/8yh2wCViT8O"
+    },
+    "council": {
+      "publisher": "纽约市议会 / New York City Council",
+      "date": "2026-12-09",
+      "url": "https://council.nyc.gov/press/2026/12/09/3419/"
+    },
+    "factcheck": {
+      "publisher": "澎湃明查 / The Paper Fact Check",
+      "date": "2026-12-11",
+      "url": "https://m.thepaper.cn/newsDetail_forward_34669748"
     }
   },
   "entries": [
@@ -483,10 +498,10 @@
         "Changpeng Zhao"
       ],
       "action": [
-        "公开表示已向家属捐款。",
-        "Publicly stated he had donated to the family."
+        "本人在社交平台表示，已通过律师向梁杰财的妻子、儿子和母亲捐款。",
+        "Said on his social account that he had donated through a lawyer to Liang’s wife, son and mother."
       ],
-      "source": "hk2"
+      "source": "factcheck"
     },
     {
       "group": "person",
@@ -495,10 +510,10 @@
         "Elon Musk"
       ],
       "action": [
-        "公开表示将捐款。",
-        "Publicly pledged a donation."
+        "公开回复表示愿意捐款。据澎湃明查核实，这条回复没有公布金额，也没有承诺教育基金或工作机会。",
+        "Publicly pledged to donate. The Paper’s fact-check found that his reply specified no amount and made no education or employment pledge."
       ],
-      "source": "hk2"
+      "source": "factcheck"
     },
     {
       "group": "person",
@@ -583,6 +598,42 @@
         "Requested visas for the family and publicly reported the outcome of the call."
       ],
       "source": "mayor"
+    },
+    {
+      "group": "person",
+      "name": [
+        "殷若宁",
+        "Ruoning Yin"
+      ],
+      "action": [
+        "《每日经济新闻》报道，这位职业高尔夫球手为梁杰财发声，并向家属捐款5万美元。",
+        "National Business Daily reported that the golfer spoke out about Liang and donated US$50,000 to his family."
+      ],
+      "source": "nbd-yin"
+    },
+    {
+      "group": "person",
+      "name": [
+        "庄文怡",
+        "Susan Zhuang"
+      ],
+      "action": [
+        "在布鲁克林南部主持社区安全会议，邀请居民就梁杰财遇害后的安全问题展开讨论。",
+        "Convened a community safety town hall in southern Brooklyn after Liang’s death."
+      ],
+      "source": "council"
+    },
+    {
+      "group": "person",
+      "name": [
+        "朱莉·梅宁",
+        "Julie Menin"
+      ],
+      "action": [
+        "出席庄文怡主持的会议，悼念梁杰财，并支持以他的名义为亚太裔社区服务增加经费。",
+        "Attended the town hall, paid tribute to Liang and backed additional funding for Asian American and Pacific Islander community services in his name."
+      ],
+      "source": "council"
     }
   ]
 }

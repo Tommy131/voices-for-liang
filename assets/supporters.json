@@ -1,5 +1,5 @@
 {
-  "checkedOn": "2026-12-12",
+  "checkedOn": "2026-12-13",
   "sources": {
     "forbes": {
       "publisher": "Forbes",
@@ -80,6 +80,16 @@
       "publisher": "澎湃明查 / The Paper Fact Check",
       "date": "2026-12-11",
       "url": "https://m.thepaper.cn/newsDetail_forward_34669748"
+    },
+    "eater": {
+      "publisher": "Eater New York",
+      "date": "2026-12-11",
+      "url": "https://ny.eater.com/news/415314/nyc-restaurant-news-december-2026"
+    },
+    "jimu-concert": {
+      "publisher": "极目新闻 / Jimu News",
+      "date": "2026-12-13",
+      "url": "https://news.ifeng.com/c/8ypFS5eeM7F"
     }
   },
   "entries": [
@@ -192,6 +202,30 @@
       "source": "enews"
     },
     {
+      "group": "business",
+      "name": [
+        "By Antidote",
+        "By Antidote"
+      ],
+      "action": [
+        "据 Eater 报道，这家熨斗区川菜馆承诺将 12 月 11 日和 12 日的午餐销售额捐给家属筹款。",
+        "Eater reported that the Flatiron Sichuan restaurant pledged its December 11 and 12 lunch sales to the family fundraiser."
+      ],
+      "source": "eater"
+    },
+    {
+      "group": "business",
+      "name": [
+        "Yingtao",
+        "Yingtao"
+      ],
+      "action": [
+        "据 Eater 报道，这家地狱厨房中餐馆承诺将 12 月 13 日营业额的一半捐给家属筹款。",
+        "Eater reported that the Hell’s Kitchen Chinese restaurant pledged half of its December 13 sales to the family fundraiser."
+      ],
+      "source": "eater"
+    },
+    {
       "group": "person",
       "name": [
         "王嘉尔",
@@ -282,10 +316,10 @@
         "Leehom Wang"
       ],
       "action": [
-        "宣布将布鲁克林演唱会收益捐给家属及服务青少年的公益机构。",
-        "Pledged proceeds from his Brooklyn concert to the family and local youth programs."
+        "12 月 12 日在布鲁克林演唱会演唱《龙的传人》悼念梁杰财，并重申将演出收益捐给家属。他此前宣布，捐赠也将支持当地青少年辅导及暴力预防机构。",
+        "Performed in memory of Liang at his December 12 Brooklyn concert and reiterated his pledge to donate concert proceeds to the family. His earlier announcement also named local youth mentoring and violence prevention nonprofits."
       ],
-      "source": "hk"
+      "source": "jimu-concert"
     },
     {
       "group": "person",
@@ -366,10 +400,10 @@
         "MC Jin"
       ],
       "action": [
-        "为梁杰财创作歌曲，并参与 12 月 5 日的纽约游行。",
-        "Wrote a song in Liang’s memory and attended the December 5 march in New York."
+        "据极目新闻引述现场观众报道，12 月 12 日在王力宏布鲁克林演唱会参加悼念环节。",
+        "Took part in a tribute at Leehom Wang’s December 12 Brooklyn concert, according to an attendee interviewed by Jimu News."
       ],
-      "source": "paper"
+      "source": "jimu-concert"
     },
     {
       "group": "person",

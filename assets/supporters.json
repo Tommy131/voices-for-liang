@@ -1,15 +1,10 @@
 {
-  "checkedOn": "2026-12-13",
+  "checkedOn": "2026-12-14",
   "sources": {
     "forbes": {
       "publisher": "Forbes",
       "date": "2026-12-10",
       "url": "https://www.forbes.com/sites/melissakravitz/2026/12/09/new-york-city-restaurants-unite-in-memory-of-chef-jacky-liang/"
-    },
-    "bcat": {
-      "publisher": "Burlington Access TV",
-      "date": null,
-      "url": "https://bcattv.org/event/karma-asian-fusion-fundraiser-for-nyc-chef-jacky-liang/"
     },
     "enews": {
       "publisher": "E! News",
@@ -40,11 +35,6 @@
       "publisher": "中新经纬 / JWView",
       "date": "2026-12-09",
       "url": "https://www.jwview.cn/sh/2026/12-09/10745257.shtml"
-    },
-    "hk2": {
-      "publisher": "香港中通社 / HKCNA",
-      "date": "2026-12-09",
-      "url": "https://www.hkcna.hk/cn/content/s6b18f328e4b0a7a0379f337e.html"
     },
     "jiemian": {
       "publisher": "界面新闻 / Jiemian",
@@ -86,10 +76,20 @@
       "date": "2026-12-11",
       "url": "https://ny.eater.com/news/415314/nyc-restaurant-news-december-2026"
     },
-    "jimu-concert": {
-      "publisher": "极目新闻 / Jimu News",
-      "date": "2026-12-13",
-      "url": "https://news.ifeng.com/c/8ypFS5eeM7F"
+    "boston25-karma": {
+      "publisher": "Boston 25 News",
+      "date": "2026-12-14",
+      "url": "https://www.boston25news.com/news/local/massachusetts-restaurant-group-raises-more-than-122k-family-chef-killed-nyc-subway-attack/Y47S7PL2FVCGLEKAXD5FLYA7SM/?outputType=amp"
+    },
+    "8world-concert": {
+      "publisher": "8视界 / 8world",
+      "date": "2026-12-14",
+      "url": "https://vibes.8world.com/e-news/jackly-liang-jie-cai-wang-leehom-teaches-new-york-audience-four-chinese-3369336"
+    },
+    "zaobao-zheng": {
+      "publisher": "联合早报 / Lianhe Zaobao",
+      "date": "2026-12-14",
+      "url": "https://www.zaobao.com.sg/entertainment/story20261214-10151621"
     }
   },
   "entries": [
@@ -172,10 +172,10 @@
         "Karma Asian Fusion"
       ],
       "action": [
-        "公布三家门店的义卖午餐安排，计划将两日午餐利润捐给家属。",
-        "Announced two benefit lunches at three locations and pledged the profits to the family."
+        "据 Boston 25 News 报道，餐饮集团公布两天纪念午餐共为梁杰财家属筹得 122,105.64 美元。",
+        "Boston 25 News reported that the restaurant group announced it raised US$122,105.64 for Liang’s family over two days of memorial lunches."
       ],
-      "source": "bcat"
+      "source": "boston25-karma"
     },
     {
       "group": "business",
@@ -316,10 +316,10 @@
         "Leehom Wang"
       ],
       "action": [
-        "12 月 12 日在布鲁克林演唱会演唱《龙的传人》悼念梁杰财，并重申将演出收益捐给家属。他此前宣布，捐赠也将支持当地青少年辅导及暴力预防机构。",
-        "Performed in memory of Liang at his December 12 Brooklyn concert and reiterated his pledge to donate concert proceeds to the family. His earlier announcement also named local youth mentoring and violence prevention nonprofits."
+        "12 月 12 日在布鲁克林演唱会演唱为梁杰财创作的《对不起 Jacky》。他承诺将演出收益捐给家属及当地青少年反暴力公益机构。",
+        "Performed a song he wrote in Liang’s memory at his December 12 Brooklyn concert. He pledged the concert proceeds to the family and local youth violence prevention charities."
       ],
-      "source": "jimu-concert"
+      "source": "8world-concert"
     },
     {
       "group": "person",
@@ -400,10 +400,10 @@
         "MC Jin"
       ],
       "action": [
-        "据极目新闻引述现场观众报道，12 月 12 日在王力宏布鲁克林演唱会参加悼念环节。",
-        "Took part in a tribute at Leehom Wang’s December 12 Brooklyn concert, according to an attendee interviewed by Jimu News."
+        "12 月 12 日在王力宏的布鲁克林演唱会上，与王力宏及露皮塔·尼永奥同台演出，悼念梁杰财。",
+        "Joined Leehom Wang and Lupita Nyong’o onstage for a tribute to Liang at Wang’s December 12 Brooklyn concert."
       ],
-      "source": "jimu-concert"
+      "source": "8world-concert"
     },
     {
       "group": "person",
@@ -668,6 +668,30 @@
         "Attended the town hall, paid tribute to Liang and backed additional funding for Asian American and Pacific Islander community services in his name."
       ],
       "source": "council"
+    },
+    {
+      "group": "person",
+      "name": [
+        "露皮塔·尼永奥",
+        "Lupita Nyong’o"
+      ],
+      "action": [
+        "12 月 12 日在布鲁克林与王力宏、欧阳靖同台悼念梁杰财，呼吁抵制暴力。",
+        "Joined Leehom Wang and MC Jin onstage in Brooklyn on December 12 to pay tribute to Liang and speak against violence."
+      ],
+      "source": "8world-concert"
+    },
+    {
+      "group": "person",
+      "name": [
+        "郑爽",
+        "Zheng Shuang"
+      ],
+      "action": [
+        "据《联合早报》报道，12 月 12 日参加纽约悼念游行，并举牌声援梁杰财。",
+        "Lianhe Zaobao reported that she joined the December 12 memorial march in New York and carried a sign in support of Liang."
+      ],
+      "source": "zaobao-zheng"
     }
   ]
 }

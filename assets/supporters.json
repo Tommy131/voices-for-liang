@@ -1,5 +1,5 @@
 {
-  "checkedOn": "2026-12-14",
+  "checkedOn": "2026-12-15",
   "sources": {
     "forbes": {
       "publisher": "Forbes",
@@ -90,6 +90,21 @@
       "publisher": "联合早报 / Lianhe Zaobao",
       "date": "2026-12-14",
       "url": "https://www.zaobao.com.sg/entertainment/story20261214-10151621"
+    },
+    "meng-memorial": {
+      "publisher": "孟昭文办公室 / Office of Rep. Grace Meng",
+      "date": "2026-12-12",
+      "url": "https://meng.house.gov/media-center/press-releases/meng-joins-rev-al-sharpton-and-national-action-network-memorialize"
+    },
+    "capac-memorial": {
+      "publisher": "美国国会亚太裔党团 / Congressional Asian Pacific American Caucus",
+      "date": "2026-12-08",
+      "url": "https://capac.house.gov/press-release/chair-meng-leads-moment-silence-honoring-life-jacky-liang"
+    },
+    "east-table": {
+      "publisher": "East Table",
+      "date": "2026-12-13",
+      "url": "https://www.easttable.com/news/jacky-liang-nyc-restaurant-fundraisers"
     }
   },
   "entries": [
@@ -148,10 +163,10 @@
         "COTE Flatiron"
       ],
       "action": [
-        "宣布举办四道菜的纪念午餐，为家属筹款。",
-        "Announced a four-course benefit lunch for the family."
+        "据 East Table 报道，12 月 11 日和 12 日两场纪念午餐的席位已售罄。餐厅承诺把餐饮净收益用于支持家属。",
+        "East Table reported that the December 11 and 12 benefit lunches sold out. The restaurant pledged net food and beverage proceeds to Liang’s family."
       ],
-      "source": "forbes"
+      "source": "east-table"
     },
     {
       "group": "business",
@@ -692,6 +707,90 @@
         "Lianhe Zaobao reported that she joined the December 12 memorial march in New York and carried a sign in support of Liang."
       ],
       "source": "zaobao-zheng"
+    },
+    {
+      "group": "person",
+      "name": [
+        "孟昭文",
+        "Grace Meng"
+      ],
+      "action": [
+        "在众议院主持两党议员参加的默哀，并于 12 月 12 日出席哈莱姆和法拉盛的纪念活动。",
+        "Led a bipartisan moment of silence on the House floor and attended December 12 memorials in Harlem and Flushing."
+      ],
+      "source": "meng-memorial"
+    },
+    {
+      "group": "person",
+      "name": [
+        "阿尔·夏普顿",
+        "Al Sharpton"
+      ],
+      "action": [
+        "12 月 12 日在哈莱姆与孟昭文等人共同悼念梁杰财，呼吁不同社区团结。",
+        "Joined Grace Meng and other participants in Harlem on December 12 to honor Liang and call for unity across communities."
+      ],
+      "source": "meng-memorial"
+    },
+    {
+      "group": "person",
+      "name": [
+        "利蒂希娅·詹姆斯",
+        "Letitia James"
+      ],
+      "action": [
+        "12 月 12 日出席哈莱姆的梁杰财纪念活动。",
+        "Took part in a December 12 remembrance of Liang in Harlem."
+      ],
+      "source": "meng-memorial"
+    },
+    {
+      "group": "person",
+      "name": [
+        "哈基姆·杰弗里斯",
+        "Hakeem Jeffries"
+      ],
+      "action": [
+        "在美国众议院参与悼念梁杰财的默哀。",
+        "Joined a moment of silence for Liang on the U.S. House floor."
+      ],
+      "source": "capac-memorial"
+    },
+    {
+      "group": "person",
+      "name": [
+        "伊薇特·克拉克",
+        "Yvette Clarke"
+      ],
+      "action": [
+        "在美国众议院参与默哀，并与孟昭文等人联名悼念梁杰财。",
+        "Joined the House moment of silence and issued a joint statement honoring Liang with Grace Meng and Adriano Espaillat."
+      ],
+      "source": "capac-memorial"
+    },
+    {
+      "group": "person",
+      "name": [
+        "阿德里亚诺·埃斯帕亚特",
+        "Adriano Espaillat"
+      ],
+      "action": [
+        "在美国众议院参与默哀，并与孟昭文等人联名悼念梁杰财。",
+        "Joined the House moment of silence and issued a joint statement honoring Liang with Grace Meng and Yvette Clarke."
+      ],
+      "source": "capac-memorial"
+    },
+    {
+      "group": "person",
+      "name": [
+        "Simon Kim",
+        "Simon Kim"
+      ],
+      "action": [
+        "组织 12 月 11 日和 12 日在 COTE Flatiron 举行的筹款午餐，餐饮净收益拟用于支持梁杰财家属。",
+        "Organized the December 11 and 12 benefit lunches at COTE Flatiron, with net food and beverage proceeds earmarked for Liang’s family."
+      ],
+      "source": "east-table"
     }
   ]
 }

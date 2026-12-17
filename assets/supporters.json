@@ -1,5 +1,5 @@
 {
-  "checkedOn": "2026-12-15",
+  "checkedOn": "2026-12-17",
   "sources": {
     "forbes": {
       "publisher": "Forbes",
@@ -105,6 +105,16 @@
       "publisher": "East Table",
       "date": "2026-12-13",
       "url": "https://www.easttable.com/news/jacky-liang-nyc-restaurant-fundraisers"
+    },
+    "sushi-akira": {
+      "publisher": "Sushi Akira / Resy",
+      "date": null,
+      "url": "https://resy.com/cities/new-york-ny/venues/sushi-akira/events/an-evening-of-compassion-honoring-chef-jacky-liang-2026-12-15-6"
+    },
+    "necaa-boston": {
+      "publisher": "新英格兰华人联盟 / New England Chinese American Alliance",
+      "date": "2026-12-12",
+      "url": "https://necaa.net/2026/12/thousands-gather-on-boston-common-to-honor-jacky-liang-and-call-for-justice-and-safety/"
     }
   },
   "entries": [
@@ -239,6 +249,18 @@
         "Eater reported that the Hell’s Kitchen Chinese restaurant pledged half of its December 13 sales to the family fundraiser."
       ],
       "source": "eater"
+    },
+    {
+      "group": "business",
+      "name": [
+        "Sushi Akira",
+        "Sushi Akira"
+      ],
+      "action": [
+        "公布 12 月 15 日在纽约举办纪念晚宴，并承诺将当晚全部营业额捐给家属筹款。",
+        "Announced a December 15 memorial dinner in New York and pledged all of the evening’s sales to the family fundraiser."
+      ],
+      "source": "sushi-akira"
     },
     {
       "group": "person",
@@ -791,6 +813,78 @@
         "Organized the December 11 and 12 benefit lunches at COTE Flatiron, with net food and beverage proceeds earmarked for Liang’s family."
       ],
       "source": "east-table"
+    },
+    {
+      "group": "person",
+      "name": [
+        "吴弭",
+        "Michelle Wu"
+      ],
+      "action": [
+        "在 12 月 12 日波士顿公园守夜活动上发言，追忆梁杰财。",
+        "Spoke in Liang’s memory at the December 12 vigil on Boston Common."
+      ],
+      "source": "necaa-boston"
+    },
+    {
+      "group": "person",
+      "name": [
+        "凯瑟琳·克拉克",
+        "Katherine Clark"
+      ],
+      "action": [
+        "在波士顿公园参加白狮悼念仪式，并呼吁为梁杰财讨回公道。",
+        "Took part in a white lion tribute on Boston Common and called for justice for Liang."
+      ],
+      "source": "necaa-boston"
+    },
+    {
+      "group": "person",
+      "name": [
+        "金·德里斯科尔",
+        "Kim Driscoll"
+      ],
+      "action": [
+        "在波士顿守夜活动上向梁杰财家人和朋友表示慰问。",
+        "Offered condolences to Liang’s family and friends at the Boston vigil."
+      ],
+      "source": "necaa-boston"
+    },
+    {
+      "group": "person",
+      "name": [
+        "丹·科",
+        "Dan Koh"
+      ],
+      "action": [
+        "在波士顿守夜活动上发言，公开声援梁杰财及当地亚裔社区。",
+        "Spoke at the Boston vigil in support of Liang and the local Asian American community."
+      ],
+      "source": "necaa-boston"
+    },
+    {
+      "group": "person",
+      "name": [
+        "埃德·马基",
+        "Ed Markey"
+      ],
+      "action": [
+        "向波士顿纪念活动发表书面声明，呼吁改善公共场所安全并预防青少年暴力。",
+        "Issued a written statement for the Boston memorial calling for safer public spaces and youth violence prevention."
+      ],
+      "source": "necaa-boston"
+    },
+    {
+      "group": "person",
+      "name": [
+        "伊丽莎白·沃伦",
+        "Elizabeth Warren"
+      ],
+      "action": [
+        "为波士顿纪念活动发表书面声明，悼念梁杰财并谴责仇恨与暴力。",
+        "Issued a written statement for the Boston memorial honoring Liang and condemning hate and violence."
+      ],
+      "source": "necaa-boston"
     }
   ]
 }

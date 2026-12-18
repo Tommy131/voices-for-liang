@@ -1,5 +1,5 @@
 {
-  "checkedOn": "2026-12-17",
+  "checkedOn": "2026-12-18",
   "sources": {
     "forbes": {
       "publisher": "Forbes",
@@ -115,6 +115,21 @@
       "publisher": "新英格兰华人联盟 / New England Chinese American Alliance",
       "date": "2026-12-12",
       "url": "https://necaa.net/2026/12/thousands-gather-on-boston-common-to-honor-jacky-liang-and-call-for-justice-and-safety/"
+    },
+    "taaf-peng": {
+      "publisher": "The Asian American Foundation",
+      "date": "2026-12-14",
+      "url": "https://taaf.org/blog/an-open-letter-from-peng-zhao-jacky-liang-and-i-came-to-america-with-the-same-dream"
+    },
+    "cawm": {
+      "publisher": "西密西根华人协会 / Chinese Association of West Michigan",
+      "date": "2026-12-14",
+      "url": "https://cawmgr.org/national_jacky_liang_day_gr_2026/"
+    },
+    "ap-rallies": {
+      "publisher": "Associated Press",
+      "date": "2026-12-12",
+      "url": "https://apnews.com/article/612cd5e5255642b4eec070f0ac06e8a7"
     }
   },
   "entries": [
@@ -885,6 +900,138 @@
         "Issued a written statement for the Boston memorial honoring Liang and condemning hate and violence."
       ],
       "source": "necaa-boston"
+    },
+    {
+      "group": "person",
+      "name": [
+        "赵鹏（Peng Zhao）",
+        "Peng Zhao"
+      ],
+      "action": [
+        "在公开信中悼念梁杰财，呼吁改善公共安全，并邀请商界和亚裔领袖参与行动。",
+        "In an open letter, honored Liang’s memory, called for improved public safety and invited business and Asian American leaders to join the effort."
+      ],
+      "source": "taaf-peng"
+    },
+    {
+      "group": "person",
+      "name": [
+        "刘醇逸",
+        "John Liu"
+      ],
+      "action": [
+        "据美联社报道，公开谈及梁杰财之死对纽约亚裔社区的影响。",
+        "Discussed the impact of Liang’s death on New York’s Asian American community, according to AP."
+      ],
+      "source": "ap-rallies"
+    },
+    {
+      "group": "person",
+      "name": [
+        "David LaGrand",
+        "David LaGrand"
+      ],
+      "action": [
+        "据主办方西密西根华人协会公布的名单，12 月 12 日在大急流城纪念活动上担任嘉宾发言。",
+        "Listed by the Chinese Association of West Michigan as a speaker at the December 12 memorial in Grand Rapids."
+      ],
+      "source": "cawm"
+    },
+    {
+      "group": "person",
+      "name": [
+        "Christine Yu",
+        "Christine Yu"
+      ],
+      "action": [
+        "据主办方西密西根华人协会公布的名单，12 月 12 日在大急流城纪念活动上担任嘉宾发言。",
+        "Listed by the Chinese Association of West Michigan as a speaker at the December 12 memorial in Grand Rapids."
+      ],
+      "source": "cawm"
+    },
+    {
+      "group": "person",
+      "name": [
+        "Milton Roye",
+        "Milton Roye"
+      ],
+      "action": [
+        "据主办方西密西根华人协会公布的名单，12 月 12 日在大急流城纪念活动上担任嘉宾发言。",
+        "Listed by the Chinese Association of West Michigan as a speaker at the December 12 memorial in Grand Rapids."
+      ],
+      "source": "cawm"
+    },
+    {
+      "group": "person",
+      "name": [
+        "Lily Cheng-Schulting",
+        "Lily Cheng-Schulting"
+      ],
+      "action": [
+        "据主办方西密西根华人协会公布的名单，12 月 12 日在大急流城纪念活动上担任嘉宾发言。",
+        "Listed by the Chinese Association of West Michigan as a speaker at the December 12 memorial in Grand Rapids."
+      ],
+      "source": "cawm"
+    },
+    {
+      "group": "person",
+      "name": [
+        "Rona Das Heeres",
+        "Rona Das Heeres"
+      ],
+      "action": [
+        "据主办方西密西根华人协会公布的名单，12 月 12 日在大急流城纪念活动上担任嘉宾发言。",
+        "Listed by the Chinese Association of West Michigan as a speaker at the December 12 memorial in Grand Rapids."
+      ],
+      "source": "cawm"
+    },
+    {
+      "group": "person",
+      "name": [
+        "Ace Marasigan",
+        "Ace Marasigan"
+      ],
+      "action": [
+        "据主办方西密西根华人协会公布的名单，12 月 12 日在大急流城纪念活动上担任嘉宾发言。",
+        "Listed by the Chinese Association of West Michigan as a speaker at the December 12 memorial in Grand Rapids."
+      ],
+      "source": "cawm"
+    },
+    {
+      "group": "person",
+      "name": [
+        "Xuebing Chen",
+        "Xuebing Chen"
+      ],
+      "action": [
+        "据主办方西密西根华人协会公布的名单，12 月 12 日在大急流城纪念活动上担任嘉宾发言。",
+        "Listed by the Chinese Association of West Michigan as a speaker at the December 12 memorial in Grand Rapids."
+      ],
+      "source": "cawm"
+    },
+    {
+      "group": "person",
+      "name": [
+        "Chelsea Yao",
+        "Chelsea Yao"
+      ],
+      "action": [
+        "据主办方西密西根华人协会公布的名单，12 月 12 日在大急流城纪念活动上担任嘉宾发言。",
+        "Listed by the Chinese Association of West Michigan as a speaker at the December 12 memorial in Grand Rapids."
+      ],
+      "source": "cawm"
+    },
+    {
+      "group": "person",
+      "name": [
+        "Bing Goei",
+        "Bing Goei"
+      ],
+      "action": [
+        "据主办方西密西根华人协会公布的名单，12 月 12 日在大急流城纪念活动上担任嘉宾发言。",
+        "Listed by the Chinese Association of West Michigan as a speaker at the December 12 memorial in Grand Rapids."
+      ],
+      "source": "cawm"
     }
   ]
 }

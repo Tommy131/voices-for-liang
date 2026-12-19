@@ -1,5 +1,5 @@
 {
-  "checkedOn": "2026-12-18",
+  "checkedOn": "2026-12-19",
   "sources": {
     "forbes": {
       "publisher": "Forbes",
@@ -130,6 +130,36 @@
       "publisher": "Associated Press",
       "date": "2026-12-12",
       "url": "https://apnews.com/article/612cd5e5255642b4eec070f0ac06e8a7"
+    },
+    "upi-funeral": {
+      "publisher": "UPI",
+      "date": "2026-12-18",
+      "url": "https://www.upi.com/Top_News/US/2026/12/18/jacky-liang-funeral/6471797603744/"
+    },
+    "ct-tong": {
+      "publisher": "Connecticut Public",
+      "date": "2026-12-18",
+      "url": "https://www.ctpublic.org/news/2026-12-18/ct-attorney-general-tong-memorializes-jacky-liang-this-loss-is-deep-and-personal"
+    },
+    "paper-funeral": {
+      "publisher": "澎湃新闻 / The Paper",
+      "date": "2026-12-18",
+      "url": "https://www.thepaper.cn/newsDetail_forward_34734162"
+    },
+    "hochul": {
+      "publisher": "New York State Office of the Governor",
+      "date": "2026-12-18",
+      "url": "https://www.einpresswire.com/article/963603254/video-audio-photos-rush-transcript-governor-hochul-attends-and-delivers-remarks-at-the-funeral-service-for-jacky-liang"
+    },
+    "congee": {
+      "publisher": "NYC Things",
+      "date": null,
+      "url": "https://www.nycthings.com/events/family-congee-fundraiser-20261219/"
+    },
+    "ap-funeral": {
+      "publisher": "Associated Press",
+      "date": "2026-12-18",
+      "url": "https://apnews.com/article/8f98c423241c581129faa9a6b0bb52b4"
     }
   },
   "entries": [
@@ -680,10 +710,10 @@
         "Zohran Mamdani"
       ],
       "action": [
-        "向美国总统提出家属签证请求，并公布通话结果。",
-        "Requested visas for the family and publicly reported the outcome of the call."
+        "12 月 18 日在葬礼上发言悼念梁杰财。",
+        "Spoke in tribute to Liang at his December 18 funeral."
       ],
-      "source": "mayor"
+      "source": "ap-funeral"
     },
     {
       "group": "person",
@@ -776,10 +806,10 @@
         "Letitia James"
       ],
       "action": [
-        "12 月 12 日出席哈莱姆的梁杰财纪念活动。",
-        "Took part in a December 12 remembrance of Liang in Harlem."
+        "12 月 18 日出席梁杰财葬礼并发言悼念。",
+        "Attended and spoke at Liang’s December 18 funeral."
       ],
-      "source": "meng-memorial"
+      "source": "upi-funeral"
     },
     {
       "group": "person",
@@ -1032,6 +1062,78 @@
         "Listed by the Chinese Association of West Michigan as a speaker at the December 12 memorial in Grand Rapids."
       ],
       "source": "cawm"
+    },
+    {
+      "group": "person",
+      "name": [
+        "凯西·霍楚尔",
+        "Kathy Hochul"
+      ],
+      "action": [
+        "12 月 18 日在葬礼上发言悼念梁杰财，表示将继续支持家属。",
+        "Spoke at the December 18 funeral and pledged continued support for Liang’s family."
+      ],
+      "source": "hochul"
+    },
+    {
+      "group": "person",
+      "name": [
+        "威廉·董",
+        "William Tong"
+      ],
+      "action": [
+        "12 月 18 日在葬礼现场用粤语向梁杰财家属致以慰问。",
+        "Offered condolences to Liang’s family in Cantonese outside the funeral home on December 18."
+      ],
+      "source": "ct-tong"
+    },
+    {
+      "group": "business",
+      "name": [
+        "万寿殡仪馆",
+        "Wan Shou Funeral Service"
+      ],
+      "action": [
+        "据澎湃新闻报道，免收梁杰财家属的葬礼服务费。",
+        "The Paper reported that the funeral home waived its service fees for Liang’s family."
+      ],
+      "source": "paper-funeral"
+    },
+    {
+      "group": "business",
+      "name": [
+        "莫拉维亚墓园（海滨墓园）",
+        "Moravian Cemetery"
+      ],
+      "action": [
+        "据澎湃新闻报道，免收梁杰财的墓穴费用。",
+        "The Paper reported that the cemetery waived the burial plot fee for Liang."
+      ],
+      "source": "paper-funeral"
+    },
+    {
+      "group": "business",
+      "name": [
+        "Gulp",
+        "Gulp"
+      ],
+      "action": [
+        "据 East Table 报道，承诺将 12 月 16 日炸鸡排销售额捐给亚裔法律辩护与教育基金及亚裔美国人基金会。",
+        "East Table reported a pledge to direct December 16 chicken cutlet sales to the Asian American Legal Defense and Education Fund and The Asian American Foundation."
+      ],
+      "source": "east-table"
+    },
+    {
+      "group": "business",
+      "name": [
+        "Yun Hai Taiwanese Pantry",
+        "Yun Hai Taiwanese Pantry"
+      ],
+      "action": [
+        "公布 12 月 19 日纪念粥活动，拟提供食材与人力，活动捐款将交给亚裔美国人联合会。",
+        "Announced a December 19 memorial congee event, providing ingredients and labor with donations earmarked for the Asian American Federation."
+      ],
+      "source": "congee"
     }
   ]
 }

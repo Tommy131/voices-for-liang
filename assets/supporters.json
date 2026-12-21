@@ -1,5 +1,5 @@
 {
-  "checkedOn": "2026-12-19",
+  "checkedOn": "2026-12-21",
   "sources": {
     "forbes": {
       "publisher": "Forbes",
@@ -160,6 +160,36 @@
       "publisher": "Associated Press",
       "date": "2026-12-18",
       "url": "https://apnews.com/article/8f98c423241c581129faa9a6b0bb52b4"
+    },
+    "8world-jj": {
+      "publisher": "8视界 / 8world",
+      "date": "2026-12-10",
+      "url": "https://vibes.8world.com/e-news/jay-chou-jj-lin-mourn-chinese-chef-jacky-liang-3365871"
+    },
+    "stl-corner": {
+      "publisher": "STL.News",
+      "date": "2026-12-13",
+      "url": "https://www.stl.news/corner-17-raises-over-26k-for-jacky-liangs-family/"
+    },
+    "ny1-wong": {
+      "publisher": "Spectrum News NY1",
+      "date": "2026-12-16",
+      "url": "https://ny1.com/nyc/manhattan/news/2026/12/17/elmhurst-vigil-honors-jacky-liang-council-member-urges-bail-reform-review"
+    },
+    "abc-summit": {
+      "publisher": "ABC7 New York",
+      "date": "2026-12-21",
+      "url": "https://abc7ny.com/post/healing-summit-planned-jacky-liangs-murder/20183056/"
+    },
+    "qns-vigil": {
+      "publisher": "QNS",
+      "date": "2026-12-15",
+      "url": "https://qns.com/2026/12/forest-hills-vigil-jacky-liang/"
+    },
+    "restaurant-chefs": {
+      "publisher": "Network Today / Side Dish reporting",
+      "date": "2026-12-11",
+      "url": "https://networktoday.org/nycs-restaurant-community-mourns-brutal-slaying-of-chef-jacky-liang-raises-funds-for-family/amp/"
     }
   },
   "entries": [
@@ -230,8 +260,8 @@
         "Shota Omakase"
       ],
       "action": [
-        "宣布举办寿司午餐，将餐饮销售净收益捐给家属。",
-        "Announced a sushi lunch and pledged net food and beverage proceeds to the family."
+        "宣布于 12 月 19、20 日举办纪念午餐，承诺将餐饮净收益捐给家属筹款。",
+        "Announced December 19 and 20 memorial lunches, pledging net food and beverage proceeds to the family fundraiser."
       ],
       "source": "forbes"
     },
@@ -1134,6 +1164,162 @@
         "Announced a December 19 memorial congee event, providing ingredients and labor with donations earmarked for the Asian American Federation."
       ],
       "source": "congee"
+    },
+    {
+      "group": "person",
+      "name": [
+        "林俊杰",
+        "JJ Lin"
+      ],
+      "action": [
+        "在社交平台发文悼念梁杰财，呼吁尊重生命并反思暴力。",
+        "Posted a tribute to Liang, calling for respect for life and reflection on violence."
+      ],
+      "source": "8world-jj"
+    },
+    {
+      "group": "person",
+      "name": [
+        "陶喆",
+        "David Tao"
+      ],
+      "action": [
+        "在社交平台发文悼念梁杰财，呼吁尊重生命并反思暴力。",
+        "Posted a tribute to Liang, calling for respect for life and reflection on violence."
+      ],
+      "source": "8world-jj"
+    },
+    {
+      "group": "business",
+      "name": [
+        "Corner 17（圣路易斯）",
+        "Corner 17 (St. Louis)"
+      ],
+      "action": [
+        "据 STL.News 报道，餐厅于 12 月 11 日举办义卖，为梁杰财家属筹得超过 2.6 万美元。",
+        "STL.News reported that the restaurant’s December 11 fundraiser raised more than US$26,000 for Liang’s family."
+      ],
+      "source": "stl-corner"
+    },
+    {
+      "group": "person",
+      "name": [
+        "Phil Wong",
+        "Phil Wong"
+      ],
+      "action": [
+        "组织 12 月 16 日皇后区艾姆赫斯特的纪念守夜活动，呼吁改善公共安全。",
+        "Organized the December 16 Elmhurst vigil in Queens and called for improvements to public safety."
+      ],
+      "source": "ny1-wong"
+    },
+    {
+      "group": "person",
+      "name": [
+        "Gerald Seabrooks",
+        "Gerald Seabrooks"
+      ],
+      "action": [
+        "与纽约市议员 Phil Wong 于 12 月 20 日宣布计划举办跨社区交流峰会。",
+        "Joined NYC Council Member Phil Wong on December 20 to announce a planned summit for dialogue across communities."
+      ],
+      "source": "abc-summit"
+    },
+    {
+      "group": "person",
+      "name": [
+        "Tony Herbert",
+        "Tony Herbert"
+      ],
+      "action": [
+        "与纽约市议员 Phil Wong 于 12 月 20 日宣布计划举办跨社区交流峰会。",
+        "Joined NYC Council Member Phil Wong on December 20 to announce a planned summit for dialogue across communities."
+      ],
+      "source": "abc-summit"
+    },
+    {
+      "group": "person",
+      "name": [
+        "Lynn Schulman",
+        "Lynn Schulman"
+      ],
+      "action": [
+        "据 QNS 报道，出席 12 月 12 日森林小丘的梁杰财纪念守夜活动。",
+        "Attended the December 12 Forest Hills vigil for Liang, according to QNS."
+      ],
+      "source": "qns-vigil"
+    },
+    {
+      "group": "person",
+      "name": [
+        "Andrew Hevesi",
+        "Andrew Hevesi"
+      ],
+      "action": [
+        "据 QNS 报道，出席 12 月 12 日森林小丘的梁杰财纪念守夜活动。",
+        "Attended the December 12 Forest Hills vigil for Liang, according to QNS."
+      ],
+      "source": "qns-vigil"
+    },
+    {
+      "group": "person",
+      "name": [
+        "Steven Raga",
+        "Steven Raga"
+      ],
+      "action": [
+        "据 QNS 报道，出席 12 月 12 日森林小丘的梁杰财纪念守夜活动。",
+        "Attended the December 12 Forest Hills vigil for Liang, according to QNS."
+      ],
+      "source": "qns-vigil"
+    },
+    {
+      "group": "person",
+      "name": [
+        "Patrick Martinez",
+        "Patrick Martinez"
+      ],
+      "action": [
+        "据 QNS 报道，出席 12 月 12 日森林小丘的梁杰财纪念守夜活动。",
+        "Attended the December 12 Forest Hills vigil for Liang, according to QNS."
+      ],
+      "source": "qns-vigil"
+    },
+    {
+      "group": "person",
+      "name": [
+        "Kwame Onwuachi",
+        "Kwame Onwuachi"
+      ],
+      "action": [
+        "据报道，参与筹备 12 月 11 日 COTE Flatiron 为梁杰财家属举行的慈善午餐。",
+        "Named as a collaborating chef for the December 11 COTE Flatiron benefit lunch for Liang’s family."
+      ],
+      "source": "restaurant-chefs"
+    },
+    {
+      "group": "person",
+      "name": [
+        "Stefano Secchi",
+        "Stefano Secchi"
+      ],
+      "action": [
+        "据报道，参与筹备 12 月 11 日 COTE Flatiron 为梁杰财家属举行的慈善午餐。",
+        "Named as a collaborating chef for the December 11 COTE Flatiron benefit lunch for Liang’s family."
+      ],
+      "source": "restaurant-chefs"
+    },
+    {
+      "group": "person",
+      "name": [
+        "Seung Kyu (SK) Kim",
+        "Seung Kyu (SK) Kim"
+      ],
+      "action": [
+        "据报道，参与筹备 12 月 11 日 COTE Flatiron 为梁杰财家属举行的慈善午餐。",
+        "Named as a collaborating chef for the December 11 COTE Flatiron benefit lunch for Liang’s family."
+      ],
+      "source": "restaurant-chefs"
     }
   ]
 }

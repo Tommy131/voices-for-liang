@@ -1,5 +1,5 @@
 {
-  "checkedOn": "2026-12-21",
+  "checkedOn": "2026-12-22",
   "sources": {
     "forbes": {
       "publisher": "Forbes",
@@ -190,6 +190,26 @@
       "publisher": "Network Today / Side Dish reporting",
       "date": "2026-12-11",
       "url": "https://networktoday.org/nycs-restaurant-community-mourns-brutal-slaying-of-chef-jacky-liang-raises-funds-for-family/amp/"
+    },
+    "thewrap-bts": {
+      "publisher": "TheWrap",
+      "date": "2026-12-19",
+      "url": "https://www.thewrap.com/creative-content/music/bts-members-pay-tribute-chef-jacky-liang/"
+    },
+    "yoshiki": {
+      "publisher": "YOSHIKI 官方网站 / YOSHIKI Official",
+      "date": "2026-12-11",
+      "url": "https://jp.yoshiki.net/info/9066/"
+    },
+    "yang": {
+      "publisher": "Andrew Yang 官方通讯 / Andrew Yang Newsletter",
+      "date": "2026-12-06",
+      "url": "https://blog.andrewyang.com/p/jacky-liang"
+    },
+    "ashley": {
+      "publisher": "BroadwayWorld",
+      "date": "2026-12-10",
+      "url": "https://www.broadwayworld.com/bwwtv/article/Ashley-Park-Reflects-on-Final-EMILY-IN-PARIS-Season-Honors-Jacky-Liang-20261210"
     }
   },
   "entries": [
@@ -667,10 +687,10 @@
         "金南俊（RM）",
         "RM (BTS)"
       ],
-      "source": "korea",
+      "source": "thewrap-bts",
       "action": [
-        "公开悼念梁杰财。",
-        "Publicly paid tribute to Liang."
+        "12 月 19 日转发 BTS 悼念声明，并在个人动态中写下对梁杰财的悼念。",
+        "Shared BTS’s condolence statement on December 19 and added a personal tribute to Liang."
       ]
     },
     {
@@ -1320,6 +1340,114 @@
         "Named as a collaborating chef for the December 11 COTE Flatiron benefit lunch for Liang’s family."
       ],
       "source": "restaurant-chefs"
+    },
+    {
+      "group": "person",
+      "name": [
+        "Jin（金硕珍）",
+        "Jin (BTS)"
+      ],
+      "action": [
+        "12 月 19 日在个人 Instagram 限时动态转发 BTS 的悼念声明。",
+        "Shared BTS’s condolence statement on their personal Instagram Story on December 19."
+      ],
+      "source": "thewrap-bts"
+    },
+    {
+      "group": "person",
+      "name": [
+        "SUGA（闵玧其）",
+        "SUGA (BTS)"
+      ],
+      "action": [
+        "12 月 19 日在个人 Instagram 限时动态转发 BTS 的悼念声明。",
+        "Shared BTS’s condolence statement on their personal Instagram Story on December 19."
+      ],
+      "source": "thewrap-bts"
+    },
+    {
+      "group": "person",
+      "name": [
+        "j-hope（郑号锡）",
+        "j-hope (BTS)"
+      ],
+      "action": [
+        "12 月 19 日在个人 Instagram 限时动态转发 BTS 的悼念声明。",
+        "Shared BTS’s condolence statement on their personal Instagram Story on December 19."
+      ],
+      "source": "thewrap-bts"
+    },
+    {
+      "group": "person",
+      "name": [
+        "Jimin（朴智旻）",
+        "Jimin (BTS)"
+      ],
+      "action": [
+        "12 月 19 日在个人 Instagram 限时动态转发 BTS 的悼念声明。",
+        "Shared BTS’s condolence statement on their personal Instagram Story on December 19."
+      ],
+      "source": "thewrap-bts"
+    },
+    {
+      "group": "person",
+      "name": [
+        "V（金泰亨）",
+        "V (BTS)"
+      ],
+      "action": [
+        "12 月 19 日在个人 Instagram 限时动态转发 BTS 的悼念声明。",
+        "Shared BTS’s condolence statement on their personal Instagram Story on December 19."
+      ],
+      "source": "thewrap-bts"
+    },
+    {
+      "group": "person",
+      "name": [
+        "Jungkook（田柾国）",
+        "Jungkook (BTS)"
+      ],
+      "action": [
+        "12 月 19 日在个人 Instagram 限时动态转发 BTS 的悼念声明。",
+        "Shared BTS’s condolence statement on their personal Instagram Story on December 19."
+      ],
+      "source": "thewrap-bts"
+    },
+    {
+      "group": "person",
+      "name": [
+        "YOSHIKI（林佳树）",
+        "YOSHIKI"
+      ],
+      "action": [
+        "在悼念梁杰财的同时，宣布通过 YOSHIKI FOUNDATION AMERICA 向亚裔美国人基金会捐款 10 万美元，用于反歧视及社区支持工作。",
+        "Honored Liang and announced a US$100,000 donation through Yoshiki Foundation America to The Asian American Foundation for its work against discrimination and community support."
+      ],
+      "source": "yoshiki"
+    },
+    {
+      "group": "person",
+      "name": [
+        "杨安泽",
+        "Andrew Yang"
+      ],
+      "action": [
+        "在个人通讯中悼念梁杰财，谈及亚裔社区对公共安全的担忧。",
+        "In his newsletter, remembered Liang and discussed Asian American concerns about public safety."
+      ],
+      "source": "yang"
+    },
+    {
+      "group": "person",
+      "name": [
+        "朴海秀",
+        "Ashley Park"
+      ],
+      "action": [
+        "在电视节目《The View》中谈及梁杰财的离世和移民家庭的感受。",
+        "Discussed Liang’s death and the experiences of immigrant families on The View."
+      ],
+      "source": "ashley"
     }
   ]
 }

@@ -1,5 +1,5 @@
 {
-  "checkedOn": "2026-12-22",
+  "checkedOn": "2026-12-23",
   "sources": {
     "forbes": {
       "publisher": "Forbes",
@@ -210,6 +210,21 @@
       "publisher": "BroadwayWorld",
       "date": "2026-12-10",
       "url": "https://www.broadwayworld.com/bwwtv/article/Ashley-Park-Reflects-on-Final-EMILY-IN-PARIS-Season-Honors-Jacky-Liang-20261210"
+    },
+    "amny-taaf": {
+      "publisher": "amNewYork",
+      "date": "2026-12-22",
+      "url": "https://www.amny.com/new-york/asian-american-foundation-safety-fund-jacky-liang/"
+    },
+    "ldf-lee": {
+      "publisher": "Legal Defense Fund",
+      "date": "2026-12-09",
+      "url": "https://www.naacpldf.org/wp-content/uploads/12.9.2026-LDF-Condemns-Deadly-Attack-of-Jacky-Jie-Cai-Liang.pdf"
+    },
+    "boston25-tsai": {
+      "publisher": "Boston 25 News / Dining and Cooking 转载",
+      "date": "2026-12-12",
+      "url": "https://www.diningandcooking.com/us/115758/"
     }
   },
   "entries": [
@@ -1448,6 +1463,54 @@
         "Discussed Liang’s death and the experiences of immigrant families on The View."
       ],
       "source": "ashley"
+    },
+    {
+      "group": "person",
+      "name": [
+        "Norman Chen",
+        "Norman Chen"
+      ],
+      "action": [
+        "作为亚裔美国人基金会首席执行官，宣布基金会承诺投入 2500 万美元设立亚裔安全基金，支持受害者服务及社区安全。",
+        "As CEO of The Asian American Foundation, announced its US$25 million commitment to establish the Asian American Safety Fund for victim services and community safety."
+      ],
+      "source": "amny-taaf"
+    },
+    {
+      "group": "person",
+      "name": [
+        "Jin Hee Lee",
+        "Jin Hee Lee"
+      ],
+      "action": [
+        "以 Legal Defense Fund 战略倡议主任身份发表声明，慰问梁杰财家属，呼吁采取青年暴力预防和社区服务措施。",
+        "As director of strategic initiatives at the Legal Defense Fund, expressed condolences to Liang’s family and called for youth violence prevention and community services."
+      ],
+      "source": "ldf-lee"
+    },
+    {
+      "group": "person",
+      "name": [
+        "Ming Tsai",
+        "Ming Tsai"
+      ],
+      "action": [
+        "到场支持 Karma Asian Fusion 为梁杰财家属举办的纪念募款午餐。",
+        "Attended the Karma Asian Fusion memorial fundraising lunch supporting Liang’s family."
+      ],
+      "source": "boston25-tsai"
+    },
+    {
+      "group": "person",
+      "name": [
+        "Iverson Guo",
+        "Iverson Guo"
+      ],
+      "action": [
+        "作为 Karma Asian Fusion 店主，参与为梁杰财家属举办的两天募款午餐，并向到场顾客致谢。",
+        "As owner of Karma Asian Fusion, took part in the two-day fundraising lunches for Liang’s family and thanked customers for their support."
+      ],
+      "source": "boston25-tsai"
     }
   ]
 }

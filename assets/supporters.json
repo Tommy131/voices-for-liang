@@ -1,5 +1,5 @@
 {
-  "checkedOn": "2026-12-23",
+  "checkedOn": "2026-12-24",
   "sources": {
     "forbes": {
       "publisher": "Forbes",
@@ -225,6 +225,11 @@
       "publisher": "Boston 25 News / Dining and Cooking 转载",
       "date": "2026-12-12",
       "url": "https://www.diningandcooking.com/us/115758/"
+    },
+    "newsweek-sun": {
+      "publisher": "Newsweek / AOL 转载",
+      "date": "2026-12-21",
+      "url": "https://www.aol.com/articles/billionaire-behind-biggest-jacky-liang-082542000.html"
     }
   },
   "entries": [
@@ -667,10 +672,10 @@
         "Justin Sun"
       ],
       "action": [
-        "在个人社交账号表示已向家属捐款。",
-        "Said on social media that he had donated to the family."
+        "据 Newsweek 报道，孙宇晨向该媒体发送声明，确认自己已向家属筹款项目捐款；报道金额为 15 万美元。他也表示已致信家属。",
+        "In an emailed statement to Newsweek, confirmed contributing to the family fundraiser and said he had written to the family. The reported contribution was US$150,000."
       ],
-      "source": "jiemian"
+      "source": "newsweek-sun"
     },
     {
       "group": "person",
@@ -1003,10 +1008,10 @@
         "Peng Zhao"
       ],
       "action": [
-        "在公开信中悼念梁杰财，呼吁改善公共安全，并邀请商界和亚裔领袖参与行动。",
-        "In an open letter, honored Liang’s memory, called for improved public safety and invited business and Asian American leaders to join the effort."
+        "以亚裔美国人基金会联合创始人身份发表声明，悼念梁杰财并呼吁保障亚裔社区安全。基金会宣布承诺投入 2500 万美元设立安全基金。",
+        "As a co-founder of The Asian American Foundation, honored Liang’s memory and called for community safety. The foundation announced a US$25 million safety fund commitment."
       ],
-      "source": "taaf-peng"
+      "source": "amny-taaf"
     },
     {
       "group": "person",

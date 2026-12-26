@@ -1,5 +1,5 @@
 {
-  "checkedOn": "2026-12-24",
+  "checkedOn": "2026-12-26",
   "sources": {
     "forbes": {
       "publisher": "Forbes",
@@ -230,6 +230,11 @@
       "publisher": "Newsweek / AOL 转载",
       "date": "2026-12-21",
       "url": "https://www.aol.com/articles/billionaire-behind-biggest-jacky-liang-082542000.html"
+    },
+    "cbs-queens-vigil": {
+      "publisher": "CBS News New York",
+      "date": "2026-12-21",
+      "url": "https://www.cbsnews.com/newyork/news/vigil-honors-jacky-liang-killed-in-subway-attack-calls-safer-streets/"
     }
   },
   "entries": [
@@ -1020,10 +1025,10 @@
         "John Liu"
       ],
       "action": [
-        "据美联社报道，公开谈及梁杰财之死对纽约亚裔社区的影响。",
-        "Discussed the impact of Liang’s death on New York’s Asian American community, according to AP."
+        "据 CBS 纽约报道，12 月 20 日与社区人士共同参加悼念梁杰财的活动。",
+        "According to CBS New York, joined community members at the December 20 vigil honoring Liang."
       ],
-      "source": "ap-rallies"
+      "source": "cbs-queens-vigil"
     },
     {
       "group": "person",
@@ -1516,6 +1521,18 @@
         "As owner of Karma Asian Fusion, took part in the two-day fundraising lunches for Liang’s family and thanked customers for their support."
       ],
       "source": "boston25-tsai"
+    },
+    {
+      "group": "person",
+      "name": [
+        "Donovan Richards",
+        "Donovan Richards"
+      ],
+      "action": [
+        "据 CBS 纽约报道，12 月 20 日参加悼念梁杰财的活动，声援社区并呼吁保障公共交通安全。",
+        "According to CBS New York, joined the December 20 vigil for Liang and called for safe public transit."
+      ],
+      "source": "cbs-queens-vigil"
     }
   ]
 }

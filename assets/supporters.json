@@ -1,5 +1,5 @@
 {
-  "checkedOn": "2026-12-26",
+  "checkedOn": "2026-12-27",
   "sources": {
     "forbes": {
       "publisher": "Forbes",
@@ -235,6 +235,11 @@
       "publisher": "CBS News New York",
       "date": "2026-12-21",
       "url": "https://www.cbsnews.com/newyork/news/vigil-honors-jacky-liang-killed-in-subway-attack-calls-safer-streets/"
+    },
+    "sf-resolution-261368": {
+      "publisher": "San Francisco Board of Supervisors / 会议纪要草案",
+      "date": "2026-12-16",
+      "url": "https://media.api.sf.gov/documents/bag121526_minutes.pdf#page=31"
     }
   },
   "entries": [
@@ -1533,6 +1538,138 @@
         "According to CBS New York, joined the December 20 vigil for Liang and called for safe public transit."
       ],
       "source": "cbs-queens-vigil"
+    },
+    {
+      "group": "person",
+      "name": [
+        "Alan Wong",
+        "Alan Wong"
+      ],
+      "action": [
+        "据旧金山市议会会议纪要草案，列为谴责针对亚裔的暴力并悼念梁杰财的决议发起人或联署人。该决议于 12 月 15 日通过。",
+        "Listed in the San Francisco Board of Supervisors’ draft minutes as a sponsor or co-sponsor of the resolution honoring Liang and condemning violence against Asian Americans. The resolution was adopted December 15."
+      ],
+      "source": "sf-resolution-261368"
+    },
+    {
+      "group": "person",
+      "name": [
+        "Stephen Sherrill",
+        "Stephen Sherrill"
+      ],
+      "action": [
+        "据旧金山市议会会议纪要草案，列为谴责针对亚裔的暴力并悼念梁杰财的决议发起人或联署人。该决议于 12 月 15 日通过。",
+        "Listed in the San Francisco Board of Supervisors’ draft minutes as a sponsor or co-sponsor of the resolution honoring Liang and condemning violence against Asian Americans. The resolution was adopted December 15."
+      ],
+      "source": "sf-resolution-261368"
+    },
+    {
+      "group": "person",
+      "name": [
+        "Jackie Fielder",
+        "Jackie Fielder"
+      ],
+      "action": [
+        "据旧金山市议会会议纪要草案，列为谴责针对亚裔的暴力并悼念梁杰财的决议发起人或联署人。该决议于 12 月 15 日通过。",
+        "Listed in the San Francisco Board of Supervisors’ draft minutes as a sponsor or co-sponsor of the resolution honoring Liang and condemning violence against Asian Americans. The resolution was adopted December 15."
+      ],
+      "source": "sf-resolution-261368"
+    },
+    {
+      "group": "person",
+      "name": [
+        "Danny Sauter",
+        "Danny Sauter"
+      ],
+      "action": [
+        "据旧金山市议会会议纪要草案，列为谴责针对亚裔的暴力并悼念梁杰财的决议发起人或联署人。该决议于 12 月 15 日通过。",
+        "Listed in the San Francisco Board of Supervisors’ draft minutes as a sponsor or co-sponsor of the resolution honoring Liang and condemning violence against Asian Americans. The resolution was adopted December 15."
+      ],
+      "source": "sf-resolution-261368"
+    },
+    {
+      "group": "person",
+      "name": [
+        "Matt Dorsey",
+        "Matt Dorsey"
+      ],
+      "action": [
+        "据旧金山市议会会议纪要草案，列为谴责针对亚裔的暴力并悼念梁杰财的决议发起人或联署人。该决议于 12 月 15 日通过。",
+        "Listed in the San Francisco Board of Supervisors’ draft minutes as a sponsor or co-sponsor of the resolution honoring Liang and condemning violence against Asian Americans. The resolution was adopted December 15."
+      ],
+      "source": "sf-resolution-261368"
+    },
+    {
+      "group": "person",
+      "name": [
+        "Shamann Walton",
+        "Shamann Walton"
+      ],
+      "action": [
+        "据旧金山市议会会议纪要草案，列为谴责针对亚裔的暴力并悼念梁杰财的决议发起人或联署人。该决议于 12 月 15 日通过。",
+        "Listed in the San Francisco Board of Supervisors’ draft minutes as a sponsor or co-sponsor of the resolution honoring Liang and condemning violence against Asian Americans. The resolution was adopted December 15."
+      ],
+      "source": "sf-resolution-261368"
+    },
+    {
+      "group": "person",
+      "name": [
+        "Bilal Mahmood",
+        "Bilal Mahmood"
+      ],
+      "action": [
+        "据旧金山市议会会议纪要草案，列为谴责针对亚裔的暴力并悼念梁杰财的决议发起人或联署人。该决议于 12 月 15 日通过。",
+        "Listed in the San Francisco Board of Supervisors’ draft minutes as a sponsor or co-sponsor of the resolution honoring Liang and condemning violence against Asian Americans. The resolution was adopted December 15."
+      ],
+      "source": "sf-resolution-261368"
+    },
+    {
+      "group": "person",
+      "name": [
+        "Rafael Mandelman",
+        "Rafael Mandelman"
+      ],
+      "action": [
+        "据旧金山市议会会议纪要草案，列为谴责针对亚裔的暴力并悼念梁杰财的决议发起人或联署人。该决议于 12 月 15 日通过。",
+        "Listed in the San Francisco Board of Supervisors’ draft minutes as a sponsor or co-sponsor of the resolution honoring Liang and condemning violence against Asian Americans. The resolution was adopted December 15."
+      ],
+      "source": "sf-resolution-261368"
+    },
+    {
+      "group": "person",
+      "name": [
+        "Connie Chan",
+        "Connie Chan"
+      ],
+      "action": [
+        "据旧金山市议会会议纪要草案，列为谴责针对亚裔的暴力并悼念梁杰财的决议发起人或联署人。该决议于 12 月 15 日通过。",
+        "Listed in the San Francisco Board of Supervisors’ draft minutes as a sponsor or co-sponsor of the resolution honoring Liang and condemning violence against Asian Americans. The resolution was adopted December 15."
+      ],
+      "source": "sf-resolution-261368"
+    },
+    {
+      "group": "person",
+      "name": [
+        "陈小焱（Chyanne Chen）",
+        "Chyanne Chen"
+      ],
+      "action": [
+        "据旧金山市议会会议纪要草案，列为谴责针对亚裔的暴力并悼念梁杰财的决议发起人或联署人。该决议于 12 月 15 日通过。",
+        "Listed in the San Francisco Board of Supervisors’ draft minutes as a sponsor or co-sponsor of the resolution honoring Liang and condemning violence against Asian Americans. The resolution was adopted December 15."
+      ],
+      "source": "sf-resolution-261368"
+    },
+    {
+      "group": "person",
+      "name": [
+        "Myrna Melgar",
+        "Myrna Melgar"
+      ],
+      "action": [
+        "据旧金山市议会会议纪要草案，列为谴责针对亚裔的暴力并悼念梁杰财的决议发起人或联署人。该决议于 12 月 15 日通过。",
+        "Listed in the San Francisco Board of Supervisors’ draft minutes as a sponsor or co-sponsor of the resolution honoring Liang and condemning violence against Asian Americans. The resolution was adopted December 15."
+      ],
+      "source": "sf-resolution-261368"
     }
   ]
 }
